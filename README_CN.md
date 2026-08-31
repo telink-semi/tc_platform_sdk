@@ -4,7 +4,7 @@
 
 ## SDK介绍
 
-tc_platform_sdk 是面向泰凌微电子无线物联网（IoT）和音频芯片平台的软件开发基础套件，为芯片提供统一的抽象接口和底层软件支持，是连接硬件平台与上层应用 SDK 的核心软件层。
+tc_platform_sdk 是面向泰凌微电子无线物联网（IoT）的软件开发基础套件，适用于TC32系列芯片。该套件为芯片提供统一的抽象接口和底层软件支持，是连接硬件平台与上层应用 SDK 的核心软件层。
 
 SDK 主要包括以下软件组件：
 
@@ -15,7 +15,7 @@ SDK 主要包括以下软件组件：
 
 **支持信息**
 
-支持的芯片系列，以及当前 SDK 支持的模组、开发板（EVB）、开发平台、工具链版本和 SDK 下载方式，请参考[ Release Notes](https://gitee.com/telink-semi/tc_platform_sdk/blob/master/doc)。
+tc_platform_sdk 适用于基于Telink 自研 TC32 内核的芯片。支持的芯片系列，以及当前 SDK 支持的模组、开发板（EVB）、开发平台、工具链版本和 SDK 下载方式，请参考[ Release Notes](https://gitee.com/telink-semi/tc_platform_sdk/blob/master/doc)。
 ## 相关文档和资源
 
 **相关文档**
