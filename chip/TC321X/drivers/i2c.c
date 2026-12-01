@@ -55,6 +55,7 @@ void i2c_gpio_set(GPIO_PinTypeDef sda_pin,GPIO_PinTypeDef scl_pin)
  */
 void i2c_master_init(unsigned char SlaveID, unsigned char DivClock)
 {
+    BM_SET(reg_rst0, FLD_RST0_I2C);
     reg_i2c_speed = DivClock; //i2c clock = system_clock/(4*DivClock)
     reg_i2c_id	  = SlaveID; //slave address
     reg_i2c_mode |= FLD_I2C_MASTER_EN; //enable master mode
@@ -73,6 +74,7 @@ void i2c_master_init(unsigned char SlaveID, unsigned char DivClock)
  */
 void i2c_slave_init(unsigned char device_ID,I2C_SlaveMode mode,unsigned char * pMapBuf)
 {
+	BM_SET(reg_rst0, FLD_RST0_I2C);
 	reg_i2c_id	 = device_ID; //slave address
 
 	//reg_clk_en0 |= FLD_CLK0_I2C_EN;    //enable i2c clock

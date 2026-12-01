@@ -59,12 +59,17 @@ typedef struct {
     unsigned int width_ms;
 } wd_32k_gear_t;
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     start 32k watchdog.
  * @return    none.
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_start  (*(void (*)(void))(0x000152f0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_start  (*(void (*)(void))(0x000153e0))
+#else
 _attribute_ram_code_sec_noinline_ void wd_32k_start(void);
+#endif
 
 /**
  * @brief     stop 32k watchdog.
@@ -72,13 +77,27 @@ _attribute_ram_code_sec_noinline_ void wd_32k_start(void);
  * @note      -# the interface sys_init() must be called before this interface can be invoked.
  *            -# after calling this interface, wd_32k_get_status() will be cleared.
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_stop  (*(void (*)(void))(0x0001530a))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_stop  (*(void (*)(void))(0x000153fa))
+#else
 _attribute_ram_code_sec_noinline_ void wd_32k_stop(void);
+#endif
 
 /**
  * @brief     feed 32k watch dog.
  * @return    none.
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_feed  (*(void (*)(void))(0x0001531e))
+#elif USE_ROM_LIB_A2
+#define wd_32k_feed  (*(void (*)(void))(0x000171a8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_feed  (*(void (*)(void))(0x0001540e))
+#else
 _attribute_ram_code_sec_noinline_ void wd_32k_feed(void);
+#endif
 
 /**
  * @brief     get 32k watchdog overflow status.
@@ -89,6 +108,13 @@ _attribute_ram_code_sec_noinline_ void wd_32k_feed(void);
  *                - software reboot(sys_reboot())/deep/deepretation/32k watchdog come back,the interface status remains;
  *                - power cyele/reset pin/vbus detect come back, the status of the interface is lost;
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_get_status  (*(unsigned char (*)(void))(0x0001532a))
+#elif USE_ROM_LIB_A2
+#define wd_32k_get_status  (*(unsigned char (*)(void))(0x000171b4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_get_status  (*(unsigned char (*)(void))(0x0001541a))
+#else
 _attribute_ram_code_sec_noinline_ unsigned char wd_32k_get_status(void);
 #endif
 
@@ -97,15 +123,15 @@ _attribute_ram_code_sec_noinline_ unsigned char wd_32k_get_status(void);
  * @return    none.
  * @note      -# the interface sys_init() must be called before this interface can be invoked.
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_clear_status  (*(void (*)(void))(0x0001533c))
+#elif USE_ROM_LIB_A2
+#define wd_32k_clear_status  (*(void (*)(void))(0x000171c8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_clear_status  (*(void (*)(void))(0x0001542c))
+#else
 _attribute_ram_code_sec_noinline_ void wd_32k_clear_status(void);
-
-#if !FLASH_SDK_ENABLE
-/**
- * @brief     This function set the watchdog trigger time.
- * @param[in] period_ms - The watchdog trigger time. Unit is  millisecond.
- * @return    none.
- */
-_attribute_ram_code_sec_noinline_ void wd_32k_set_target_value(wd_32k_clk_sel_e wd_32k_clk_sel, unsigned char wd_32k_target);
+#endif
 
 /**
  * @brief     This function set the watchdog trigger time.
@@ -115,6 +141,5 @@ _attribute_ram_code_sec_noinline_ void wd_32k_set_target_value(wd_32k_clk_sel_e 
  *            | One wd clock cycle width(ms) |   256    |    8192     |     262144      |       8388608     |
  */
 _attribute_ram_code_sec_noinline_ void wd_32k_set_interval_ms(unsigned int period_ms);
-#endif
 
 #endif

@@ -59,6 +59,12 @@ void analog_read_buff(unsigned char addr, unsigned char *buff, int len);
  */
 void analog_write_buff(unsigned char addr, unsigned char *buff, int len);
 
+/**
+ * @brief      This function serves to power down the flash.
+ * @param[in]  none.
+ * @return     none.
+ */
+void analog_flash_power_down(void);
 
 #define  WriteAnalogReg  analog_write
 #define  ReadAnalogReg   analog_read

@@ -159,7 +159,11 @@ typedef enum {
  * @param[in]  func - the function of GPIO.
  * @return     none.
  */
+#if USE_ROM_LIB_A2
+#define gpio_set_func  (*(void (*)(GPIO_PinTypeDef pin, gpio_func_e func))0x00016ea4)
+#else
 void gpio_set_func(GPIO_PinTypeDef pin, gpio_func_e func);
+#endif
 
 /**
  * @brief      This function set the output function of a pin.
@@ -167,6 +171,9 @@ void gpio_set_func(GPIO_PinTypeDef pin, gpio_func_e func);
  * @param[in]  value - enable or disable the pin's output function(0: disable, 1: enable)
  * @return     none
  */
+#if USE_ROM_LIB_A2
+#define gpio_set_output_en  (*(void (*)(GPIO_PinTypeDef pin, unsigned int value))0x00016e1c)
+#else
 static inline void gpio_set_output_en(GPIO_PinTypeDef pin, unsigned int value)
 {
 	unsigned char bit = pin & 0xff;
@@ -178,6 +185,7 @@ static inline void gpio_set_output_en(GPIO_PinTypeDef pin, unsigned int value)
 		BM_CLR(reg_gpio_oe(pin), bit);
 	}
 }
+#endif
 
 /**
  * @brief      This function set the input function of a pin.
@@ -185,7 +193,11 @@ static inline void gpio_set_output_en(GPIO_PinTypeDef pin, unsigned int value)
  * @param[in]  value - enable or disable the pin's input function(0: disable, 1: enable)
  * @return     none
  */
+#if USE_ROM_LIB_A2
+#define gpio_set_input_en  (*(void (*)(GPIO_PinTypeDef pin, unsigned int value))0x00016f50)
+#else
 void gpio_set_input_en(GPIO_PinTypeDef pin, unsigned int value);
+#endif
 
 /**
  * @brief      This function determines whether the output function of a pin is enabled.
@@ -216,7 +228,9 @@ static inline int gpio_is_input_en(GPIO_PinTypeDef pin)
  * @param[in] value - value of the output level(1: high 0: low)
  * @return    none
  */
-
+#if USE_ROM_LIB_A2
+#define gpio_write  (*(void (*)(GPIO_PinTypeDef pin, unsigned int value))0x00016e58)
+#else
 static inline void gpio_write(GPIO_PinTypeDef pin, unsigned int value)
 {
 	unsigned char bit = pin & 0xff;
@@ -229,6 +243,7 @@ static inline void gpio_write(GPIO_PinTypeDef pin, unsigned int value)
 		reg_gpio_out_clear(pin) = bit;
 	}
 }
+#endif
 
 /**
  * @brief     This function set the pin toggle.
@@ -245,10 +260,14 @@ static inline void gpio_toggle(GPIO_PinTypeDef pin)
  * @param[in] pin - the pin needs to read its level
  * @return    the pin's level(1: high 0: low)
  */
+#if USE_ROM_LIB_A2
+#define gpio_read  (*(_Bool (*)(GPIO_PinTypeDef pin))0x00016e84)
+#else
 static inline _Bool gpio_read(GPIO_PinTypeDef pin)
 {
 	return BM_IS_SET(reg_gpio_in(pin), pin & 0xff);
 }
+#endif
 /**
  * @brief     This function read a pin's cache from the buffer.
  * @param[in] pin - the pin needs to read.
@@ -499,13 +518,19 @@ void gpio_init(int anaRes_init_en);
  */
 void gpio_set_probe_clk_function(prob_clock_src_e sel_clk);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function set a pin's pull-up/down resistor.
  * @param[in] gpio - the pin needs to set its pull-up/down resistor
  * @param[in] up_down - the type of the pull-up/down resistor
  * @return    none
  */
+#if USE_ROM_LIB_A1
+#define gpio_setup_up_down_resistor  (*(void (*)(GPIO_PinTypeDef gpio, GPIO_PullTypeDef up_down))(0x00017938))
+#elif USE_ROM_LIB_A2
+#define gpio_setup_up_down_resistor  (*(void (*)(GPIO_PinTypeDef gpio, GPIO_PullTypeDef up_down))(0x000170a0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define gpio_setup_up_down_resistor  (*(void (*)(GPIO_PinTypeDef gpio, GPIO_PullTypeDef up_down))(0x0001799c))
+#else
 void gpio_setup_up_down_resistor(GPIO_PinTypeDef gpio, GPIO_PullTypeDef up_down);
 #endif
 
@@ -524,7 +549,9 @@ void gpio_set_pullup_res_30k_en(GPIO_PinTypeDef pin,unsigned int value);
  * @return      none.
  * @note        This interface is for internal use only.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void gpio_set_mspi_pin_pupd(unsigned char *p_save);
+#endif
 
 /**
  * @brief       This function is used to restore the GPIO pin of mspi.
@@ -532,4 +559,7 @@ _attribute_ram_code_sec_noinline_ void gpio_set_mspi_pin_pupd(unsigned char *p_s
  * @return      none.
  * @note        This interface is for internal use only.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void gpio_restore_mspi_pin_pupd(unsigned char *p_save);
+#endif
+

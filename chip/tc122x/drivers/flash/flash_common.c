@@ -23,6 +23,8 @@
  *******************************************************************************************************/
 #include "flash_common.h"
 #include "lib/include/flash_lib.h"
+
+#if !FLASH_SDK_RAM_SAVE_EN
 /**
  *  If you add a new flash, you need to check the following location and add the corresponding flash model:
 	#1 need to add flash_midxxx.c and flash_midxxx.h to the driver/flash directory, and introduce the header file flash_midxxx.h into flash_type.h.
@@ -97,3 +99,4 @@ int flash_read_mid_uid_with_check(unsigned int *flash_mid, unsigned char *flash_
 		return 1;
 	}
 }
+#endif

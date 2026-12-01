@@ -40,7 +40,9 @@
 
     If add flash type, need pay attention to the read uid command and the bit number of status register
 	Flash Type	  uid CMD	   MID		 Company	Sector Erase Time(MAX)
+	GT25Q40D      0x4b       0x1340c4     GIANTEC        8ms
 	P25Q40SU      0x4b       0x136085     PUYA          30ms
+	TH25D40UC     0x4b       0x1371cd     TSINGTENG     20ms
     P25Q80SU      0x4b       0x146085     PUYA          20ms
     TH25Q80U      0x4b       0x1471cd     TSINGTENG     2ms
 	P25Q16SU      0x4b       0x156085     PUYA          30ms
@@ -48,7 +50,9 @@
  */
 const flash_hal_handler_t flash_list[] = {
 	//512K
+	{0x1340c4,flash_get_lock_block_mid1340c4, flash_unlock_mid1340c4, flash_lock_mid1340c4,FLASH_LOCK_LOW_256K_MID1340C4},
 	{0x136085,flash_get_lock_block_mid136085, flash_unlock_mid136085, flash_lock_mid136085,FLASH_LOCK_LOW_256K_MID136085},
+	{0x1371cd,flash_get_lock_block_mid1371cd, flash_unlock_mid1371cd, flash_lock_mid1371cd,FLASH_LOCK_LOW_256K_MID1371CD},
 	//1M
 	{0x146085,flash_get_lock_block_mid146085, flash_unlock_mid146085, flash_lock_mid146085,FLASH_LOCK_LOW_512K_MID146085},
 	{0x1471cd,flash_get_lock_block_mid1471cd, flash_unlock_mid1471cd, flash_lock_mid1471cd,FLASH_LOCK_LOW_512K_MID1471cd},

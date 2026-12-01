@@ -26,7 +26,6 @@
 #include "compiler.h"
 #include "register.h"
 
-
 typedef enum{
     SYS_CLK_12M_Crystal = 0x44 | (12<<8),
     SYS_CLK_16M_Crystal = 0x43 | (16<<8),
@@ -65,10 +64,13 @@ typedef enum
  *                                     global variable declaration                                                    *
  *********************************************************************************************************************/
 extern unsigned char system_clk_type;
-
+extern unsigned char g_24m_rc_is_used_bak;	/* snapshot of g_24m_rc_is_used before sleep */
+extern unsigned char g_24m_rc_is_used;
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
  *********************************************************************************************************************/
+extern _attribute_ram_code_sec_noinline_ void pm_24mrc_power_up(void);
+extern _attribute_ram_code_sec_noinline_ void pm_24mrc_power_down_if_unused(void);
 
 /**
  * @brief       This function to get the system clock source.
@@ -145,13 +147,14 @@ _attribute_ram_code_sec_noinline_ void cpu_set_32k_tick(unsigned int tick);
 _attribute_ram_code_sec_noinline_ void clock_set_all_clock_to_default(void);
 
 /**
- * @brief       This function use to save all clock configuration for the follow-up restore. 
+ * @brief       This function use to save all clock configuration for the follow-up restore.
  * @return      system clock config.
  * @note        This function needs to be used in conjunction with clock_restore_clock_config().
  */
 static _always_inline unsigned char clock_save_clock_config(void)
 {
-    return reg_clk_sel;
+	g_24m_rc_is_used_bak = g_24m_rc_is_used;
+	return reg_clk_sel;
 }
 
 /**
@@ -163,7 +166,10 @@ static _always_inline unsigned char clock_save_clock_config(void)
 static _always_inline void clock_restore_clock_config(unsigned char cfg)
 {
     reg_clk_sel = cfg;
+    g_24m_rc_is_used = g_24m_rc_is_used_bak;
+    pm_24mrc_power_down_if_unused();
 }
+
 
 /**
  * @brief     This function performs to configure whether to calibrate the 24m rc in the clock_init() when power-on or wakeup from deep sleep mode.

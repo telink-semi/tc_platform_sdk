@@ -212,6 +212,7 @@ void audio_power_on(void)
 {
     pm_set_dig_module_power_switch(PM_POWER_AUDIO, PM_POWER_UP);
     BM_SET(reg_rst2, FLD_RST2_AUD);
+    BM_SET(reg_rst2, FLD_RST2_DFIFO);
 }
 
 /**
@@ -220,6 +221,7 @@ void audio_power_on(void)
  */
 void audio_power_down(void)
 {
+    BM_CLR(reg_rst2, FLD_RST2_DFIFO);
     BM_CLR(reg_rst2, FLD_RST2_AUD);
     pm_set_dig_module_power_switch(PM_POWER_AUDIO, PM_POWER_DOWN);
 }

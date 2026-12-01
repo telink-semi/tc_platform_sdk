@@ -52,7 +52,8 @@ volatile unsigned int ana_32k_tick;
 #define	tick_32k_tick_per_ms		32
 #define PM_EMPTYRUN_TIME_MS			2
 
-
+#define PM_SOFT_REBOOT_STATUS_EN			0 //if user need to use MCU_SW_REBOOT_BACK and reboot with reason, this macro need to be enabled.
+											  //Caution: if PM_SOFT_REBOOT_STATUS_EN enabled, DEEP_ANA_REG0 will be fully occupied and user cannot use it for other purpose.
 
 #define PM_LONG_SLEEP_WAKEUP_EN			    0 //if user need to make MCU sleep for a long time that is more than 268s, this macro need to be enabled and use "pm_long_sleep_wakeup" function
 #define SYS_CLK_48MRC_EN				    0 //if user take 48M RC as system clock, this macro need to be enabled
@@ -65,6 +66,8 @@ volatile unsigned int ana_32k_tick;
  */
 
 #define DEEP_ANA_REG0                       0x3a //initial value =0x00 [Bit1] The crystal oscillator failed to start normally.The customer cannot change!
+                                // if PM_SOFT_REBOOT_STATUS_EN == 1,   [Bit0] was used for reboot flag. The customer cannot change!
+                                // if PM_SOFT_REBOOT_STATUS_EN == 1,   [Bit2~7] was used for sw reboot reason. The customer cannot change!
 #define DEEP_ANA_REG1                       0x3b //initial value =0x00
 #define DEEP_ANA_REG2                       0x3c //initial value =0x00
 
@@ -77,7 +80,7 @@ volatile unsigned int ana_32k_tick;
 #define DEEP_ANA_REG7                       0x36 //initial value =0x00
 #define DEEP_ANA_REG8                       0x37 //initial value =0x00
 #define DEEP_ANA_REG9                       0x38 //initial value =0x00
-#define DEEP_ANA_REG10                      0x39 //initial value =0x00
+#define DEEP_ANA_REG10                      0x39 //initial value =0xff
 
 
 #define SYS_NEED_REINIT_EXT32K			    BIT(0)
@@ -162,6 +165,48 @@ typedef enum {
 }pm_suspend_power_cfg_e;
 
 /**
+ * @brief   mcu status
+ */
+typedef enum
+{
+    MCU_POWER_ON                 = BIT(0), /**< power on, vbus detect or reset pin */
+
+#if (PM_SOFT_REBOOT_STATUS_EN == 1)
+    MCU_SW_REBOOT_BACK           = BIT(2), /**< Clear the watchdog status flag in time, otherwise, the system reboot may be wrongly judged as the watchdog.*/
+#endif
+
+    MCU_DEEPRET_BACK             = BIT(3),
+    MCU_DEEP_BACK                = BIT(4),
+	MCU_HW_REBOOT_TIMER_WATCHDOG = BIT(5),
+} pm_mcu_status;
+
+#if (PM_SOFT_REBOOT_STATUS_EN == 1)
+/**
+ * @brief   pm power on clear buffer(DEEP_ANA_REG0, analog register 0x3a) bit definition.
+ * @note    [Bit1]: for compatible purpose, definition was same with previous version and could not be cleared:
+ *                  XTAL_UNSTABLE - the crystal oscillator failed to start normally.
+ *          [Bit0]: reboot flag, was set to 1 in pm_update_status_info and cleared after power on reboot.
+ *          [Bit2~7]: software reboot reason, will be recorded by pm_sys_reboot_with_reason,
+ *                    and can be obtained by pm_get_sw_reboot_event after reboot back.
+ */
+typedef enum{
+    POWERON_FLAG                    = BIT(0),
+    XTAL_UNSTABLE                   = BIT(1),
+    SW_REBOOT_REASON                = BIT_RNG(2,7),
+}pm_poweron_clr_buf0_e;
+
+/**
+ * @brief   software reboot reason definition.
+ * @note    Since there are only 6 bits, this enumeration ranges from 1 to 63.
+ */
+typedef enum{
+    APPLIC_INTERFACE                = (0x01 << 2),
+    PM_CLR_PLIC_REQUEST_FAIL        = (0x02 << 2),
+    WAIT_TIMEOUT                    = (0x03 << 2),
+}pm_sw_reboot_reason_e;
+#endif
+
+/**
  * @brief   deepsleep wakeup by external xtal
  */
 typedef struct{
@@ -179,9 +224,10 @@ typedef struct{
 	unsigned char is_deepretn_back;
 	unsigned char is_pad_wakeup;
 	unsigned char wakeup_src;
+	unsigned char mcu_status;
 }pm_para_t;
 
-extern pm_para_t	pmParam;
+extern _attribute_aligned_(4) pm_para_t	pmParam;
 
 /**
  * @brief	early wakeup time
@@ -312,6 +358,22 @@ void cpu_set_gpio_wakeup (GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en);
  */
 
 void start_reboot(void);
+
+#if (PM_SOFT_REBOOT_STATUS_EN == 1)
+/**
+ * @brief       When an error occurs, such as the crystal does not vibrate properly, the corresponding recording and reset operations are performed.
+ * @param[in]   reboot_reason  - The bit to be configured in the power on buffer.
+ * @return      none.
+ */
+_attribute_ram_code_sec_noinline_ void pm_sys_reboot_with_reason(unsigned char reboot_reason);
+
+/**
+ * @brief       This function is used to obtain the cause of software reboot.
+ * @return      reboot reason.
+ * @note        -# the interface pm_update_status_info() must be called before this interface can be invoked;
+ */
+unsigned char pm_get_sw_reboot_event(void);
+#endif
 
 /**
  * @brief   This function serves to get the 32k tick.
@@ -490,6 +552,21 @@ void pm_set_xtal_stable_timer_param(unsigned int delay_us, unsigned int loopnum,
  */
 _attribute_ram_code_sec_noinline_ void pm_wait_xtal_ready(void);
 
+/**
+ * @brief       This function serves to update wakeup status.
+ * @param[in]   clr_en  - Whether to set the value of the status register to a fixed value.
+ *                        If the interface is called twice, the first time it is not modified, clr_en=0;
+ *                        if the interface is called once, it is modified, clr_en=1.
+ * @return      none.
+ * @note        After calling this interface, it is necessary to clear the flag of the timer watchdog or the 32k watchdog.
+ *              Otherwise, if the flag remains set, it may affect the next judgment.
+ *              After calling this interface, other states are set to fixed values.
+ *              Therefore, this interface cannot be called twice,
+ *              and if it is called twice, the state will be fixed to one state, not the correct state.
+ *              MCU_SW_REBOOT_BACK only be supported when PM_SOFT_REBOOT_STATUS_EN is enabled.
+ */
+_attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
+
 #if PM_LONG_SLEEP_WAKEUP_EN
 /**
  * @brief      This function servers to wake up the cpu from sleep mode.
@@ -499,6 +576,5 @@ _attribute_ram_code_sec_noinline_ void pm_wait_xtal_ready(void);
  * @return     indicate whether the cpu is wake up successful.
  */
 int pm_long_sleep_wakeup (SleepMode_TypeDef sleep_mode, SleepWakeupSrc_TypeDef wakeup_src, unsigned int  SleepDurationUs);
-
 
 #endif

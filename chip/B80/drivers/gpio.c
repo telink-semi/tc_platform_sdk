@@ -32,7 +32,7 @@
  * @param[in]  none
  * @return     none.
  */
-static void gpio_analog_resistance_init(void)
+static _attribute_no_inline_ void gpio_analog_resistance_init(void)
 {
 	analog_write (0x0e,  PULL_WAKEUP_SRC_PA0 |
 						(PULL_WAKEUP_SRC_PA1<<2) |
@@ -82,6 +82,10 @@ static void gpio_analog_resistance_init(void)
  *                    1: set analog register
  *                    0: not set analog register
  * @return     none.
+ * @note       gpio_init writes the GPIO group setting registers (reg_gpio_*_setting1/setting2)
+ *             with 32-bit full writes, which clears fields not configured here (e.g. GPIO
+ *             polarity, IRQ wakeup enable or slew rate, depending on the chip). Call gpio_init
+ *             before configuring these features.
  */
 /**Processing methods of unused GPIO
  * Set it to high resistance state and set it to open pull-up or pull-down resistance to
@@ -159,11 +163,13 @@ void gpio_init(int anaRes_init_en)
 
 
 	//PE group
-	reg_gpio_pe_ie = (PE0_INPUT_ENABLE<<0)	| (PE1_INPUT_ENABLE<<1)| (PE2_INPUT_ENABLE<<2)	| (PE3_INPUT_ENABLE<<3);
-	reg_gpio_pe_oen = ((PE0_OUTPUT_ENABLE?0:1)<<0)	| ((PE1_OUTPUT_ENABLE?0:1)<<1) | ((PE2_OUTPUT_ENABLE?0:1)<<2)	| ((PE3_OUTPUT_ENABLE?0:1)<<3);
-	reg_gpio_pe_out = (PE0_DATA_OUT<<0)	| (PE1_DATA_OUT<<1)	| (PE2_DATA_OUT<<2)	| (PE3_DATA_OUT<<3);
-	reg_gpio_pe_ds = (PE0_DATA_STRENGTH<<0)	| (PE1_DATA_STRENGTH<<1)	| (PE2_DATA_STRENGTH<<2)	| (PE3_DATA_STRENGTH<<3);
-	reg_gpio_pe_gpio = (PE0_FUNC==AS_GPIO ? BIT(0):0)	| (PE1_FUNC==AS_GPIO ? BIT(1):0)| (PE2_FUNC==AS_GPIO ? BIT(2):0)| (PE3_FUNC==AS_GPIO ? BIT(3):0);
+	reg_gpio_pe_setting1 =
+		(PE0_INPUT_ENABLE<<8)	| (PE1_INPUT_ENABLE<<9)	| (PE2_INPUT_ENABLE<<10)	| (PE3_INPUT_ENABLE<<11) |
+		((PE0_OUTPUT_ENABLE?0:1)<<16)	| ((PE1_OUTPUT_ENABLE?0:1)<<17) | ((PE2_OUTPUT_ENABLE?0:1)<<18)	| ((PE3_OUTPUT_ENABLE?0:1)<<19) |
+		(PE0_DATA_OUT<<24)	| (PE1_DATA_OUT<<25)	| (PE2_DATA_OUT<<26)	| (PE3_DATA_OUT<<27);
+	reg_gpio_pe_setting2 =
+		(PE0_DATA_STRENGTH<<8)	| (PE1_DATA_STRENGTH<<9)	| (PE2_DATA_STRENGTH<<10)	| (PE3_DATA_STRENGTH<<11) |
+		(PE0_FUNC==AS_GPIO ? BIT(16):0)	| (PE1_FUNC==AS_GPIO ? BIT(17):0)| (PE2_FUNC==AS_GPIO ? BIT(18):0)| (PE3_FUNC==AS_GPIO ? BIT(19):0);
 
 	reg_gpio_pf_setting1 =
 		(PF0_INPUT_ENABLE<<8)|(PF1_INPUT_ENABLE<<9)|((PF0_OUTPUT_ENABLE?0:1)<<16)|((PF1_OUTPUT_ENABLE?0:1)<<17)|(PF0_DATA_OUT<<24)|(PF1_DATA_OUT<<25);

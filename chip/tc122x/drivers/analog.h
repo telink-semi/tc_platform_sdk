@@ -24,14 +24,22 @@
 #pragma once
 
 #include "compiler.h"
+#include "driver_func_cfg.h"
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief      This function serves to analog register read.
  * @param[in]  addr - address need to be read.
  * @return     the result of read.
  */
+#if USE_ROM_LIB_A1
+#define analog_read  (*(unsigned char (*)(unsigned char addr))(0x00015264))
+#elif USE_ROM_LIB_A2
+#define analog_read  (*(unsigned char (*)(unsigned char addr))(0x00016d64))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define analog_read  (*(unsigned char (*)(unsigned char addr))(0x000152e0))
+#else
 unsigned char analog_read(unsigned char addr);
+#endif
 
 /**
  * @brief      This function serves to analog register write.
@@ -39,9 +47,15 @@ unsigned char analog_read(unsigned char addr);
  * @param[in]  v - the value need to be write.
  * @return     none.
  */
+#if USE_ROM_LIB_A1
+#define analog_write  (*(void (*)(unsigned char addr, unsigned char v))(0x000152a0))
+#elif USE_ROM_LIB_A2
+#define analog_write  (*(void (*)(unsigned char addr, unsigned char v))(0x00016da4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define analog_write  (*(void (*)(unsigned char addr, unsigned char v))(0x0001531c))
+#else
 void analog_write(unsigned char addr, unsigned char v);
-
+#endif
 
 #define  WriteAnalogReg  analog_write
 #define  ReadAnalogReg   analog_read
-#endif

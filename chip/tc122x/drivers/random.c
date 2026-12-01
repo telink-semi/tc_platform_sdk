@@ -61,12 +61,12 @@ unsigned short rand_ushort(void)
 	return data;
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function performs to get one unsigned int random number
  * @param[in] none.
  * @return    the value of one random number.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 unsigned int rand(void)
 {
 	unsigned int data = reg_trng_data;
@@ -75,6 +75,7 @@ unsigned int rand(void)
 	data = (data<<8) | reg_trng_data;
 	return data;
 }
+#endif
 
 /**
  * @brief     This function performs to get a serial of random number.
@@ -82,6 +83,7 @@ unsigned int rand(void)
  * @param[in]  data - the first address of buffer store random number in
  * @return    the result of a serial of random number.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 void generateRandomNum(int len, unsigned char *data)
 {
 	for (int i = 0; i < len; i++)

@@ -35,6 +35,7 @@
  * @param[in]  func - the function of GPIO.
  * @return     none.
  */
+#if !USE_ROM_LIB_A2
 void gpio_set_func(GPIO_PinTypeDef pin, gpio_func_e func)
 {
 	unsigned char	bit = pin & 0xff;
@@ -71,12 +72,15 @@ void gpio_set_func(GPIO_PinTypeDef pin, gpio_func_e func)
 		BM_CLR(reg_gpio_func(pin), bit);
 	}
 }
+#endif
+
 /**
  * @brief      This function set the input function of a pin.
  * @param[in]  pin - the pin needs to set the input function
  * @param[in]  value - enable or disable the pin's input function(0: disable, 1: enable)
  * @return     none
  */
+#if !USE_ROM_LIB_A2
 void gpio_set_input_en(GPIO_PinTypeDef pin, unsigned int value)
 {
 	unsigned char	bit = pin & 0xff;
@@ -105,6 +109,7 @@ void gpio_set_input_en(GPIO_PinTypeDef pin, unsigned int value)
 		}
 	}
 }
+#endif
 
 /**
  * @brief      This function set the pin's driving strength.
@@ -199,7 +204,7 @@ void gpio_shutdown(GPIO_PinTypeDef pin)
  * @param[in]  none
  * @return     none.
  */
-static void gpio_analog_resistance_init(void)
+static _attribute_no_inline_ void gpio_analog_resistance_init(void)
 {
 	analog_write (0x18,  PULL_WAKEUP_SRC_PA0 |
 						(PULL_WAKEUP_SRC_PA1<<2) |
@@ -229,7 +234,7 @@ static void gpio_analog_resistance_init(void)
  * @note       Digital pull-up is wiped during gpio_init(). Apply it after the API call.
  * @return     none.
  */
-#if (BLC_PM_DEEP_RETENTION_MODE_EN)
+#if (BLC_PM_DEEP_RETENTION_MODE_EN)&&(!FLASH_SDK_RAM_SAVE_EN)
 _attribute_ram_code_sec_noinline_
 #endif
 
@@ -281,13 +286,13 @@ void gpio_set_probe_clk_function(prob_clock_src_e sel_clk)
 	write_reg8(0x65, ((read_reg8(0x65) & 0xfc) | sel_clk));	//0:clk_32k, 1:clk_7816, 2:clk_sys
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function set a pin's pull-up/down resistor.
  * @param[in] gpio - the pin needs to set its pull-up/down resistor
  * @param[in] up_down - the type of the pull-up/down resistor
  * @return    none
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 void gpio_setup_up_down_resistor(GPIO_PinTypeDef gpio, GPIO_PullTypeDef up_down)
 {
 	unsigned char r_val = up_down & 0x03;
@@ -361,6 +366,7 @@ void gpio_set_pullup_res_30k_en(GPIO_PinTypeDef pin,unsigned int value){
  * @return      none.
  * @note        This interface is for internal use only.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void gpio_set_mspi_pin_pupd(unsigned char *p_save)
 {
     p_save[0] = analog_read(0x1a);
@@ -372,6 +378,7 @@ _attribute_ram_code_sec_noinline_ void gpio_set_mspi_pin_pupd(unsigned char *p_s
     analog_write(0x1b, (p_save[1] & ~0x33) | 0x22);
     write_reg8(0x509, p_save[2] & ~0x78); //MSPI ie disable
 }
+#endif
 
 /**
  * @brief       This function is used to restore the GPIO pin of mspi.
@@ -379,9 +386,11 @@ _attribute_ram_code_sec_noinline_ void gpio_set_mspi_pin_pupd(unsigned char *p_s
  * @return      none.
  * @note        This interface is for internal use only.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void gpio_restore_mspi_pin_pupd(unsigned char *p_save)
 {
     analog_write(0x1a, p_save[0]);
     analog_write(0x1b, p_save[1]);
     write_reg8(0x509, p_save[2]);
 }
+#endif

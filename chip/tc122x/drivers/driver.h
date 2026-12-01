@@ -29,6 +29,7 @@
 #include "lib/include/clock.h"
 #include "lib/include/stimer.h"
 #include "lib/include/flash_lib.h"
+#include "lib/include/efuse.h"
 
 #include "bsp.h"
 #include "analog.h"
@@ -49,3 +50,5 @@
 #include "qdec.h"
 #include "pwm.h"
 #include "adc.h"
+#include "driver_func_cfg.h"
+

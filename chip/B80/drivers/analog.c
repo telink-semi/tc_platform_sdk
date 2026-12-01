@@ -121,4 +121,13 @@ void analog_write_buff(unsigned char addr, unsigned char *buff, int len)
 	irq_restore(r);
 }
 
+/**
+ * @brief      This function serves to power down the flash.
+ * @param[in]  none.
+ * @return     none.
+ */
+_attribute_ram_code_sec_noinline_ void analog_flash_power_down(void)
+{
+	analog_write(0x05,analog_read(0x05)|BIT(5)); //power down flash
+}
 

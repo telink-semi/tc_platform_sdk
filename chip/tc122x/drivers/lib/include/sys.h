@@ -90,28 +90,73 @@ typedef enum
 typedef enum
 {
     CHIP_VERSION_A0 = 0x00,
+    CHIP_VERSION_A1 = 0x01,
+    CHIP_VERSION_A2 = 0x02,
+    CHIP_VERSION_A3 = 0x03,
+    CHIP_VERSION_A4 = 0x04,
 } sys_chip_version_e;
 
 /**********************************************************************************************************************
  *                                     global variable declaration                                                    *
  *********************************************************************************************************************/
 
+#if USE_ROM_LIB_A1
+#define g_chip_version  (*(unsigned char *)(0x00841f71))
+#elif USE_ROM_LIB_A2
+#define g_chip_version  (*(unsigned char *)(0x00841da2))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_chip_version  (*(unsigned char *)(0x00841f75))
+#else
 extern unsigned char g_chip_version;
+#endif
+
+#if USE_ROM_LIB_A1
+#define g_retention_ldo_trim  (*(unsigned char *)(0x0084187d))
+#elif USE_ROM_LIB_A2
+#define g_retention_ldo_trim  (*(unsigned char *)(0x008417bd))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_retention_ldo_trim  (*(unsigned char *)(0x008418ff))
+#else
 extern _attribute_data_retention_ unsigned char g_retention_ldo_trim;
+#endif
+
+#if USE_ROM_LIB_A1
+#define g_dig_ldo_top_capless  (*(unsigned char *)(0x0084187c))
+#elif USE_ROM_LIB_A2
+#define g_dig_ldo_top_capless  (*(unsigned char *)(0x008417bc))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_dig_ldo_top_capless  (*(unsigned char *)(0x008418fe))
+#else
 extern _attribute_data_retention_ unsigned char g_dig_ldo_top_capless;
+#endif
+
+#if USE_ROM_LIB_A1
+#elif USE_ROM_LIB_A2
+#define g_reg_0x35  (*(unsigned char *)(0x008417be))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_reg_0x35  (*(unsigned char *)(0x00841900))
+#else
 extern _attribute_data_retention_ unsigned char g_reg_0x35;
+#endif
 
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
  *********************************************************************************************************************/
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief   This function serves to reboot chip.
  * @param   none.
  * @return  none.
  */
+#if USE_ROM_LIB_A1
+#define start_reboot  (*(void (*)(void))(0x000150b4))
+#elif USE_ROM_LIB_A2
+#define start_reboot  (*(void (*)(void))(0x000167c0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define start_reboot  (*(void (*)(void))(0x000150fc))
+#else
 void start_reboot(void);
+#endif
 
 /**
  * @brief   This function serves to initialize MCU
@@ -127,7 +172,15 @@ void start_reboot(void);
  *          3. When this function called after power on or deep sleep wakeup, it will cost about 6~7ms for perform 32k RC calibration.
  *              If do not want this logic, you can check the usage and precautions of cpu_wakeup_init_calib_32k_rc_cfg().
  */
+#if USE_ROM_LIB_A1
+#define cpu_wakeup_init  (*(void (*)(cap_typedef_e cap))(0x000150f8))
+#elif USE_ROM_LIB_A2
+#define cpu_wakeup_init  (*(void (*)(cap_typedef_e cap))(0x00016804))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define cpu_wakeup_init  (*(void (*)(cap_typedef_e cap))(0x00015140))
+#else
 _attribute_ram_code_sec_noinline_ void cpu_wakeup_init(cap_typedef_e cap);
+#endif
 
 /**
  * @brief     this function servers to manual set crystal.
@@ -135,7 +188,15 @@ _attribute_ram_code_sec_noinline_ void cpu_wakeup_init(cap_typedef_e cap);
  * @return    none.
  * @note      This function can only used when cclk is 24M RC cause the function execution process will power down the 24M crystal.
  */
+#if USE_ROM_LIB_A1
+#define crystal_manual_settle  (*(void (*)(void))(0x000150cc))
+#elif USE_ROM_LIB_A2
+#define crystal_manual_settle  (*(void (*)(void))(0x000167d8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define crystal_manual_settle  (*(void (*)(void))(0x00015114))
+#else
 _attribute_ram_code_sec_noinline_ void crystal_manual_settle(void);
+#endif
 
 /**
  * @brief     This function performs to configure whether to calibrate the 32k rc in the cpu_wakeup_init() when power-on or wakeup from deep sleep mode.If wakeup from deep retention sleep mode will not calibrate.
@@ -145,7 +206,6 @@ _attribute_ram_code_sec_noinline_ void crystal_manual_settle(void);
  * @note      This function will not take effect until it is called before cpu_wakeup_init().
  */
 void cpu_wakeup_init_calib_32k_rc_cfg(char calib_flag);
-#endif
 
 #if MIN_SYS
 /**
