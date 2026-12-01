@@ -1,3 +1,142 @@
+## V3.6.0
+
+### Version
+* SDK Version: tc_platform_sdk V3.6.0
+* Chip Version
+  - B80:  TLSR8208/TLSR8373
+  - B80B: TLSR8208 Version B
+  - B85:  TLSR825x/TLSR8359
+  - B87:  TLSR827x/TLSR8355
+  - TC321X(B0/A1/A0)
+  - TC122X(A1/A2/A3)
+  - TC123X(A0)
+* Hardware EVK Version
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321X: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_1
+
+* Toolchain Version
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2), TC123X(A0): TC32 ELF GCC4.3
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* **pm**
+  * (tc321x) Fix the issue where the upgrade_status_info can't correctly detect DEEP wake-up or reboot state (merge_requests/@1103)
+### BREAKING CHANGES
+* **pm**
+  * (tc321x) delete file pm_internal.h  (merge_requests/@1093)
+* **rf**
+  * (TC321X) The fast settle interfaces have been reworked: the return type of rf_fast_settle_config() is changed from signed char to void; the rf_fast_settle_t struct is simplified (cal_tbl/dcoc_cal removed, tx_fcal/rx_fcal merged into fcal); the legacy interfaces rf_tx_fast_settle_en/rf_tx_fast_settle_dis/rf_rx_fast_settle_en/rf_rx_fast_settle_dis/rf_fast_settle_set_val/rf_tx_fast_settle_get_cal_val/rf_rx_fast_settle_get_cal_valrf_fast_settle_config/rf_fcal_debug/rf_get_rccal_cal_val/rf_set_rccal_cal_val/rf_fast_settle_set_chn_cal_val are no longer available.(merge_requests/@1069)(merge_requests/@1094)
+
+### Features
+* **rf**
+  * (TC321X) Add a new fast settle scheme with simplified interfaces rf_fast_settle_en/rf_fast_settle_dis/rf_fast_settle_get_cal_val.(merge_requests/@1069)
+  * (TC321X) Update the preamble length configuration in BLE mode (1M: 6->2, 2M: 6->3).(merge_requests/@1069)
+* **pm**
+  * (tc321x) PM releated API optimization to reduce ramcode size  (merge_requests/@1082)(merge_requests/@1089)
+  * (B87) add pm status and reboot reason API. Note: Unlike other chips, B87 cannot distinguish between a power-on reset and a soft reset through the pm status API. (merge_requests/@1098)
+  * (B85) update pm status and reboot reason API to compatible with old version. Note: Unlike other chips, B85 cannot distinguish between a power-on reset and a soft reset through the pm status API. (merge_requests/@1098)
+
+* **sys**
+  * (TC122X) A new scheme for calling the code and data in the ROM when using Flash code has been added. This scheme can reduce the consumption of RAM. (merge_requests/@1078)(merge_requests/@1084)
+
+* **BQB_EMI_Demo**
+  * (TC321X) Adapt the BQB to the new fast settle interfaces.(merge_requests/@1069)
+
+* **flash**
+  * (TC321X) A new GT25Q40D flash driver has been added .(merge_requests/@1099)
+  * (TC321X) A new TH25D40UC flash driver has been added .(merge_requests/@1107)
+  * (TC123X) A new P25D24U flash driver has been added.(merge_requests/@1109)
+
+### Refactoring
+* **flash**
+  * (B80/B80B/B85/B87/TC321X/TC122X/TC123X): Added the flash erase/write endurance remarks to the flash driver interfaces. The data-area erase/program interfaces (flash_erase_sector/flash_page_program) now note that the erase/write endurance of the flash data area is 100,000 cycles and that read operations do not affect the endurance, and suggest wear-leveling for applications that frequently update data; the status-register interfaces (flash_write_status and the flash_write_status_mid*/flash_lock_mid*/flash_unlock_mid* series under the drivers/flash folder) now note that the erase/write endurance of the status registers is also 100,000 cycles and that exceeding this limit may cause the status register data to be stored incorrectly. A file-level endurance statement is also added to flash.h. (merge_requests/@1112)
+### Performance Improvements
+* **clock**
+  * (tc321x) After suspend wakeup, power down the 24M RC clock when it is not used to reduce the current after wakeup.(merge_requests/@1088)
+* **.S**
+  * (B80/B80B) In OTP boot mode with ALL_SRAM_CODE=1, shut down the OTP and power down the flash in advance after waking up from deep retention sleep to reduce power consumption. (merge_requests/@1057)
+* **gpio**
+  * (B80/B85/B87/B89/TC321X/TC122X/TC123X) Add `_attribute_no_inline_` to `gpio_analog_resistance_init` to prevent it from being inlined into `gpio_init` in `.ram_code`, and use `reg_gpio_pe_setting1/setting2` for the PE group configuration, to reduce `.ram_code` usage. (merge_requests/@1085)
+
+### 版本
+* SDK 版本: tc_platform_sdk V3.6.0
+* 芯片版本
+  - B80:  TLSR8208/TLSR8373
+  - B80B: TLSR8208 Version B
+  - B85:  TLSR825x/TLSR8359
+  - B87:  TLSR827x/TLSR8355
+  - TC321X(B0/A1/A0)
+  - TC122X(A1/A2/A3)
+  - TC123X(A0)
+* 硬件评估板版本
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321X: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_1
+  
+* 工具链版本
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2), TC123X(A0): TC32 ELF GCC4.3 
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* **pm**
+  * (tc321x) 修复升级状态接口无法正确判断DEEP唤醒状态或reboot状态问题 (merge_requests/@1103)
+### BREAKING CHANGES
+* **pm**
+  * (tc321x) 删除pm_internal.h文件 (merge_requests/@1093)
+* **rf**
+  * (TC321X) fast settle相关接口重构：rf_fast_settle_config()返回值由signed char改为void；rf_fast_settle_t结构体精简（移除cal_tbl/dcoc_cal，tx_fcal/rx_fcal合并为fcal）；不再提供旧接口rf_tx_fast_settle_en/rf_tx_fast_settle_dis/rf_rx_fast_settle_en/rf_rx_fast_settle_dis/rf_fast_settle_set_val/rf_tx_fast_settle_get_cal_val/rf_rx_fast_settle_get_cal_val/rf_fast_settle_config/rf_fcal_debug/rf_get_rccal_cal_val/rf_set_rccal_cal_val/rf_fast_settle_set_chn_cal_val。(merge_requests/@1069)(merge_requests/@1094)
+
+### Features
+* **rf**
+  * (TC321X) 新增新版fast settle方案及简化接口rf_fast_settle_en/rf_fast_settle_dis/rf_fast_settle_get_cal_val。(merge_requests/@1069)
+  * (TC321X) 更新BLE模式下preamble长度(1M:6->2,2M:6->3)配置。(merge_requests/@1069)
+* **pm**
+  * (tc321x) PM相关接口优化，以减小ramcode体积。 (merge_requests/@1082)(merge_requests/@1089)
+  * (B87) 新增pm status和reboot reason接口。需要注意，B87 pm status接口不能区分上电复位和软复位。 (merge_requests/@1098)
+  * (B85) 更新pm status和reboot reason接口，解决旧版本兼容性问题。需要注意，B85 pm status接口不能区分上电复位和软复位。 (merge_requests/@1098)
+
+* **sys**
+  * (TC122X) 新增使用flash代码时调用rom中的代码和数据的方案，此方案可以减小ram的消耗。 (merge_requests/@1078)(merge_requests/@1084)
+
+* **BQB_EMI_Demo**
+  * (TC321X) BQB适配新版fast settle接口。(merge_requests/@1069)
+
+* **flash**
+  * (TC321X) 新增GT25Q40D驱动。(merge_requests/@1099)
+  * (TC321X) 新增TH25D40UC驱动。(merge_requests/@1107)
+  * (TC123X) 新增P25D24U驱动。(merge_requests/@1109)
+
+### Refactoring
+* **flash**
+  * (B80/B80B/B85/B87/TC321X/TC122X/TC123X)：在flash驱动接口上补充擦写寿命说明。数据区擦写接口（flash_erase_sector/flash_page_program）注明flash数据区擦写寿命为10万次、读操作不影响寿命，并建议频繁更新数据的应用采用磨损均衡策略；状态寄存器接口（flash_write_status，以及drivers/flash目录下的flash_write_status_mid*/flash_lock_mid*/flash_unlock_mid*系列）注明状态寄存器擦写寿命同为10万次，超限可能导致状态寄存器数据存储错误。同时在flash.h文件头部增加文件级寿命说明。(merge_requests/@1112)
+### Performance Improvements
+* **clock**
+  * (tc321x) suspend唤醒后，在不使用24M RC的时候关掉RC时钟，来降低唤醒后的电流。(merge_requests/@1088)
+* **.S**
+  * (B80/B80B) OTP启动模式下，ALL_SRAM_CODE=1时，deep retention唤醒后提前关闭OTP并关闭Flash电源以降低功耗。 (merge_requests/@1057)
+* **gpio**
+  * (B80/B85/B87/B89/TC321X/TC122X/TC123X) 给 `gpio_analog_resistance_init` 添加 `_attribute_no_inline_`，避免其被内联进 `.ram_code` 段的 `gpio_init`；PE 组配置改用 `reg_gpio_pe_setting1/setting2`，以减小 `.ram_code` 占用。 (merge_requests/@1085)
+---
+
 ## V3.5.2
 
 ### Version
