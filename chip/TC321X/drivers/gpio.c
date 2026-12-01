@@ -32,7 +32,7 @@
  * @param[in]  none
  * @return     none.
  */
-static void gpio_analog_resistance_init(void)
+static _attribute_no_inline_ void gpio_analog_resistance_init(void)
 {
 	analog_write (0x17,  PULL_WAKEUP_SRC_PA0 |
 						(PULL_WAKEUP_SRC_PA1<<2) |
@@ -83,6 +83,10 @@ static void gpio_analog_resistance_init(void)
  *                    1: set analog register
  *                    0: not set analog register
  * @return     none.
+ * @note       gpio_init writes the GPIO group setting registers (reg_gpio_*_setting1/setting2)
+ *             with 32-bit full writes, which clears fields not configured here (e.g. GPIO
+ *             polarity, IRQ wakeup enable or slew rate, depending on the chip). Call gpio_init
+ *             before configuring these features.
  */
 /**Processing methods of unused GPIO
  * Set it to high resistance state and set it to open pull-up or pull-down resistance to
@@ -169,11 +173,13 @@ void gpio_init(int anaRes_init_en)
 	reg_gpio_pd_out_set = 		(PD0_DATA_OUT)	| (PD1_DATA_OUT<<1)	| (PD2_DATA_OUT<<2)	| (PD3_DATA_OUT<<3) |
 							(PD4_DATA_OUT<<4)	| (PD5_DATA_OUT<<5)	| (PD6_DATA_OUT<<6)	| (PD7_DATA_OUT<<7) ;
 	//PE group
-	reg_gpio_pe_ie = (PE0_INPUT_ENABLE<<0) | (PE1_INPUT_ENABLE<<1);
-	reg_gpio_pe_oe = ((PE0_OUTPUT_ENABLE?1:0)<<0)	| ((PE1_OUTPUT_ENABLE?1:0)<<1);
-	reg_gpio_pe_ds0 = (PE0_DATA_STRENGTH_DS0<<0)	| (PE1_DATA_STRENGTH_DS0<<1);
-	reg_gpio_pe_ds1 = (PE0_DATA_STRENGTH_DS1<<0)	| (PE1_DATA_STRENGTH_DS1<<1);
-	reg_gpio_pe_gpio = (PE0_FUNC==AS_GPIO ? BIT(0):0)	| (PE1_FUNC==AS_GPIO ? BIT(1):0);
+	reg_gpio_pe_setting1 =
+		(PE0_INPUT_ENABLE<<8)	| (PE1_INPUT_ENABLE<<9) |
+		((PE0_OUTPUT_ENABLE?1:0)<<16)	| ((PE1_OUTPUT_ENABLE?1:0)<<17);
+	reg_gpio_pe_setting2 =
+		(PE0_DATA_STRENGTH_DS0)	| (PE1_DATA_STRENGTH_DS0<<1) |
+		(PE0_DATA_STRENGTH_DS1<<8)	| (PE1_DATA_STRENGTH_DS1<<9) |
+		(PE0_FUNC==AS_GPIO ? BIT(16):0)	| (PE1_FUNC==AS_GPIO ? BIT(17):0);
 	reg_gpio_pe_out_set = (PE0_DATA_OUT)	| (PE1_DATA_OUT<<1);
 
 	reg_gpio_pf_setting1 =

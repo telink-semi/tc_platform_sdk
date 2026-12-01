@@ -273,17 +273,29 @@ static inline void reset_baseband(void)
  */
 void rf_set_rxpara(void);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief      This function serves to initiate information of RF.
  * @return	   none.
  */
+#if USE_ROM_LIB_A1
+#define rf_mode_init  (*(void (*)(void))(0x00017820))
+#elif USE_ROM_LIB_A2
+#define rf_mode_init  (*(void (*)(void))(0x00015f30))
+#else
 void rf_mode_init(void);
+#endif
 
 /**
  * @brief     This function serves to set ble_1M  mode of RF.
  * @return	  none.
  */
+#if USE_ROM_LIB_A1
+#define rf_set_ble_1M_mode  (*(void (*)(void))(0x00017688))
+#elif USE_ROM_LIB_A2
+#define rf_set_ble_1M_mode  (*(void (*)(void))(0x00015fa8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_set_ble_1M_mode  (*(void (*)(void))(0x000176a8))
+#else
 void rf_set_ble_1M_mode(void);
 #endif
 
@@ -343,12 +355,18 @@ void rf_set_pri_2M_mode(void);
  */
 void rf_set_ant_mode(void);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief   	This function serves to set RF power level index.
  * @param[in]   RF_PowerTypeDef - the RF power types.
  * @return  	none.
  */
+#if USE_ROM_LIB_A1
+#define rf_set_power_level_index  (*(void (*)(RF_PowerTypeDef level))(0x00017728))
+#elif USE_ROM_LIB_A2
+#define rf_set_power_level_index  (*(void (*)(RF_PowerTypeDef level))(0x00016550))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_set_power_level_index  (*(void (*)(RF_PowerTypeDef level))(0x00017740))
+#else
 extern void rf_set_power_level_index (RF_PowerTypeDef level);
 #endif
 
@@ -431,12 +449,18 @@ static inline void rf_tx_acc_code_select(unsigned char pipe)
 
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief   This function serves to reset RF Tx/Rx mode.
  * @param   none.
  * @return  none.
  */
+#if USE_ROM_LIB_A1
+#define rf_set_tx_rx_off  (*(void (*)(void))(0x00014ef4))
+#elif USE_ROM_LIB_A2
+#define rf_set_tx_rx_off  (*(void (*)(void))(0x000166cc))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_set_tx_rx_off  (*(void (*)(void))(0x00014f44))
+#else
 _attribute_ram_code_sec_noinline_ void rf_set_tx_rx_off(void);
 #endif
 
@@ -497,12 +521,16 @@ static inline void 	rf_set_tx_settle_time(unsigned short tx_stl_us)
 */
 extern void rf_tx_pkt(unsigned char * addr);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief   This function serves to send packet for RF.
  * @param   addr - the address need to be send.
  * @return  none.
  */
+#if USE_ROM_LIB_A1
+#define rf_tx_pkt_auto  (*(void (*)(void* addr))(0x0001777c))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_tx_pkt_auto  (*(void (*)(void* addr))(0x00017794))
+#else
 extern void	rf_tx_pkt_auto (void* addr);
 #endif
 
@@ -543,7 +571,6 @@ static inline unsigned char rf_is_rx_finish(void)
     return (unsigned char)((read_reg8(0xf20) & BIT(0))==0x01);
 }
 
-#if !FLASH_SDK_ENABLE
 /**
 *	@brief	  	This function is to set rx buffer
 *
@@ -561,7 +588,13 @@ static inline unsigned char rf_is_rx_finish(void)
 *
 *	@return	 	none
 */
-
+#if USE_ROM_LIB_A1
+#define rf_rx_buffer_set  (*(void (*)(unsigned char * RF_RxAddr, int size, unsigned char PingpongEn))(0x000177ac))
+#elif USE_ROM_LIB_A2
+#define rf_rx_buffer_set  (*(void (*)(unsigned char * RF_RxAddr, int size, unsigned char PingpongEn))(0x00016658))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_rx_buffer_set  (*(void (*)(unsigned char * RF_RxAddr, int size, unsigned char PingpongEn))(0x000177c4))
+#else
 extern void  rf_rx_buffer_set(unsigned char *  RF_RxAddr, int size, unsigned char  PingpongEn);
 #endif
 
@@ -639,8 +672,15 @@ extern void rf_start_brx  (void* addr, unsigned int tick);
 *	@param[in]	tick  Tick value of system timer.
 *	@return	 	none
 */
-
+#if USE_ROM_LIB_A1
+#define rf_start_stx  (*(void (*)(void* addr, unsigned int tick))(0x000177ec))
+#elif USE_ROM_LIB_A2
+#define rf_start_stx  (*(void (*)(void* addr, unsigned int tick))(0x00016698))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_start_stx  (*(void (*)(void* addr, unsigned int tick))(0x000177f4))
+#else
 extern void rf_start_stx  (void* addr, unsigned int tick);
+#endif
 
 /**
 *	@brief	  	This function serves to start Rx.
@@ -694,12 +734,16 @@ extern void rf_start_srx2tx  (void* addr, unsigned int tick);
 
 
 /*******************************            Private APIs            **************************/
-#if !FLASH_SDK_ENABLE
 /**
  * @brief   This function serves to set the ble channel.
  * @param   chn_num - channel numbers.
  * @return  none.
  */
+#if USE_ROM_LIB_A1
+#define rf_set_ble_channel  (*(void (*)(signed char chn_num))(0x00017874))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_set_ble_channel  (*(void (*)(signed char chn_num))(0x00017900))
+#else
 void rf_set_ble_channel (signed char chn_num);
 #endif
 
@@ -965,18 +1009,32 @@ void  rf_pn_disable();
 void rx_dly_dis(void);
 
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief	  	This function serves to close internal cap;
  * @return	 	none.
  */
+#if USE_ROM_LIB_A1
+#define rf_turn_off_internal_cap  (*(void (*)(void))(0x000178ec))
+#elif USE_ROM_LIB_A2
+#define rf_turn_off_internal_cap  (*(void (*)(void))(0x00016704))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_turn_off_internal_cap  (*(void (*)(void))(0x00017898))
+#else
 void rf_turn_off_internal_cap(void);
+#endif
 
 /**
  * @brief	  	This function serves to update the value of internal cap.
  * @param[in]  	value   - The value of internal cap which you want to set.the value range from 0 to 0x3f.
  * @return	 	none.
  */
+#if USE_ROM_LIB_A1
+#define rf_update_internal_cap  (*(void (*)(unsigned char value))(0x00017906))
+#elif USE_ROM_LIB_A2
+#define rf_update_internal_cap  (*(void (*)(unsigned char value))(0x00016720))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rf_update_internal_cap  (*(void (*)(unsigned char value))(0x000178b2))
+#else
 void rf_update_internal_cap(unsigned char value);
 #endif
 

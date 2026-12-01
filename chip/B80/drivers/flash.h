@@ -21,6 +21,12 @@
  *          limitations under the License.
  *
  *******************************************************************************************************/
+
+/**
+ * @attention  The erase/write endurance of both the flash data area and the status registers is 100,000 cycles,
+ *             and read operations do not affect the endurance. For applications that frequently update data,
+ *             please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
+ */
 #pragma once
 
 #include "compiler.h"
@@ -170,6 +176,9 @@ static inline void flash_change_rw_func(flash_handler_t read, flash_handler_t wr
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_erase_sector(unsigned long addr);
 
@@ -208,6 +217,9 @@ void flash_read_data(unsigned long addr, unsigned long len, unsigned char *buf);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf);
 

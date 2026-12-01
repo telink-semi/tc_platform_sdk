@@ -86,7 +86,7 @@
 	.equ IRQ_STK_SIZE,	__IRQ_STK_SIZE__
 #ifdef DUT_TEST
 	.equ __LOAD_FLASH, 	0
-	.equ __LOAD_DUT, 	12
+	.equ __LOAD_DUT, 	24
 	.equ __LOAD_RAM, 	0
 #else
 #if	 ALL_SRAM_CODE

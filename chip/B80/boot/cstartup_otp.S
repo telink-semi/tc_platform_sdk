@@ -295,6 +295,39 @@ DP_THROUGH_SWIRE_DIS_FUNC_END:
 	tstorerb	r0, [r1, #0]	  @otp ack = 1
 #endif
 
+@********************************************************************************************************
+@                              		 UPDATE SP UNDER IRQ/SVC MODE
+@********************************************************************************************************
+	tloadr	r0, DAT0						@r0 = 0x12 IRQ
+	tmcsr	r0								@CPSR=r0
+	tloadr	r0, DAT0 + 8					@r0 = irq_stk + IRQ_STK_SIZE
+	tmov	r13, r0  						@r13/SP= r0    	update SP under IRQ mode
+
+	tloadr	r0, DAT0 + 4					@r0 = 0x13 SVC
+	tmcsr	r0								@CPSR=r0
+	tloadr	r0, DAT0 + 12					@r0 = 0x850000
+	tmov	r13, r0  						@r13= r0		update SP under SVC mode
+
+
+	/*
+	 * When running the otp program with ALL_SRAM_CODE=1, the code runs from sram after wake up from deep retention sleep,
+	 * both the otp and flash are idle at this time, so let the otp enter the deep standby mode and power down the flash
+	 * in advance to reduce the power consumption of the chip. Reference the flash startup file.
+	 * Note: analog_flash_power_down is a C interface, so the svc stack must be set up before calling it.
+	 */
+#if (ALL_SRAM_CODE && (MCU_CORE_B80 || MCU_CORE_B80B))
+	tloadr		r3, OTP_CTRL	  @0x800010	otp ctrl
+	tloadrb		r1, [r3, #0]
+	tmovs		r0, #253		  @0b 11111101
+	tand		r1, r0
+ 	tstorerb	r1, [r3, #0]	  @pce = 0
+	tloadrb		r1, [r3, #1]
+	tmovs		r0, #207		  @0b 11001111
+	tand		r1, r0
+ 	tstorerb	r1, [r3, #1]	  @pdstb = 0  pldo = 0
+	.extern analog_flash_power_down
+	tjl			analog_flash_power_down
+#endif
 
 @********************************************************************************************************
 @                              		 FILL .DATA AND .BSS WITH 0xFF
@@ -314,18 +347,7 @@ FLL_STK:
 FLL_STK_END:
 
 #endif
-@********************************************************************************************************
-@                              		 UPDATE SP UNDER IRQ/SVC MODE
-@********************************************************************************************************
-	tloadr	r0, DAT0						@r0 = 0x12 IRQ
-	tmcsr	r0								@CPSR=r0
-	tloadr	r0, DAT0 + 8					@r0 = irq_stk + IRQ_STK_SIZE
-	tmov	r13, r0  						@r13/SP= r0    	update SP under IRQ mode
 
-	tloadr	r0, DAT0 + 4					@r0 = 0x13 SVC
-	tmcsr	r0								@CPSR=r0
-	tloadr	r0, DAT0 + 12					@r0 = 0x850000
-	tmov	r13, r0  						@r13= r0		update SP under SVC mode
 @********************************************************************************************************
 @                                    .BSS INITIALIZATION FOR 0
 @********************************************************************************************************

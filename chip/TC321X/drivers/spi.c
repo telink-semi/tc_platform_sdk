@@ -91,6 +91,7 @@ void spi_masterCSpin_select(GPIO_PinTypeDef CSPin)
  */
 void spi_master_init(unsigned char DivClock, SPI_ModeTypeDef Mode)
 {
+    BM_SET(reg_rst0, FLD_RST0_SPI);
     reg_spi_sp = 0;                         // clear register(0x0a) value
     reg_spi_sp |= DivClock;                 // 0x0a: bit0~bit6 set spi clock; spi clock=system clock/((DivClock+1)*2)
     reg_spi_sp |= FLD_SPI_ENABLE;           // 0x0a: bit7 enables spi function mode
@@ -187,7 +188,8 @@ void spi_read(unsigned char *Cmd, int CmdLen, unsigned char *Data, int DataLen)
  */
 void spi_slave_init(unsigned char DivClock, SPI_ModeTypeDef Mode)
 {
-    reg_spi_sp = 0;                            // clear register(0x0a) value
+    BM_SET(reg_rst0, FLD_RST0_SPI);
+	reg_spi_sp = 0;                            // clear register(0x0a) value
     reg_spi_sp |= DivClock;                    // 0x22:bit[0]~bit[6] set spi clock; spi clock=system clock/((DivClock+1)*2)
     reg_spi_sp |= FLD_SPI_ENABLE;              // 0x22:bit[7] enables spi function mode
     reg_spi_ctrl &= (~FLD_SPI_MASTER_MODE_EN); // disable master mode

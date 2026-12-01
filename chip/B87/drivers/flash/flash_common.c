@@ -34,16 +34,16 @@
 	and add the case of flash_midxxx_test() in user_init().
 
  	If add flash type, need pay attention to the read uid command and the bit number of status register.
-	Flash Type			uid CMD			MID		Company		Sector Erase Time(MAX)
-	P25Q80U    	 		0x4b        0x146085    PUYA        20ms
-GD25LD10C/GD25LD10E		0x4b(AN)	0x1160C8	GD			500ms
-GD25LD40C/GD25LD40E		0x4b		0x1360C8	GD			500ms
-GD25LD80C/GD25LD80E		0x4b(AN)	0x1460C8	GD			500ms
-	ZB25WD10A			0x4b		0x11325E	ZB			500ms
-	ZB25WD40B			0x4b		0x13325E	ZB			500ms
-	ZB25WD40C			0x4b		0x0113325E	ZB			500ms
-	ZB25WD80B			0x4b		0x14325E	ZB			500ms
-	ZB25WD80C			0x4b		0x0114325E	ZB			500ms
+	Flash Type			 uid CMD			MID		Company		Sector Erase Time(MAX)
+	P25Q80U    	 		 0x4b        0x146085    PUYA        20ms
+GD25LD10C/GD25LD10E		 0x4b(AN)	0x1160C8	GD			500ms
+GD25LD40C/GD25LD40E		 0x4b		0x1360C8	GD			500ms
+GD25LD80C/GD25LD80E		 0x4b(AN)	0x1460C8	GD			500ms
+	ZB25WD10A			 0x4b		0x11325E	ZB			500ms
+	ZB25WD40B			 0x4b		0x13325E	ZB			500ms
+	ZB25WD40C(ZG25WD40C) 0x4b		0x0113325E	ZB			500ms
+	ZB25WD80B			 0x4b		0x14325E	ZB			500ms
+	ZB25WD80C(ZG25WD80C) 0x4b		0x0114325E	ZB			500ms
 
 	The uid of the early ZB25WD40B (mid is 0x13325E) is 8 bytes. If you read 16 bytes of uid,
 	the next 8 bytes will be read as 0xff. Later, the uid of ZB25WD40B has been switched to 16 bytes.

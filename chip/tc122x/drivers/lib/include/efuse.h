@@ -34,7 +34,6 @@ typedef struct
     unsigned char vbat_offset;
 } adc_calib_t;
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief        This function servers to get data from EFUSE. EFUSE default value is 0. The EFUSE address range is 0~32 bytes.
  * @param[in]    addr - the start address of the EFUSE location.
@@ -43,6 +42,13 @@ typedef struct
  * @return       1: operation completed.
  *               0: operation fail.
  */
+#if USE_ROM_LIB_A1
+#define efuse_read  (*(unsigned char (*)(unsigned char addr, unsigned char *buff, unsigned char len))(0x00017424))
+#elif USE_ROM_LIB_A2
+#define efuse_read  (*(unsigned char (*)(unsigned char addr, unsigned char *buff, unsigned char len))(0x00014ff4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define efuse_read  (*(unsigned char (*)(unsigned char addr, unsigned char *buff, unsigned char len))(0x00017444))
+#else
 unsigned char efuse_read(unsigned char addr, unsigned char *buff, unsigned char len);
 #endif
 
@@ -73,7 +79,6 @@ unsigned char efuse_set_adc_calib_value(unsigned char gain, signed char offset, 
  */
 unsigned char efuse_calib_adc_vref(void);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief		This function is used to calibrate the user's parameters.
  * 				This function is to read the calibration value stored in efuse,
@@ -81,6 +86,13 @@ unsigned char efuse_calib_adc_vref(void);
  * 				(reduce frequency offset.)
  * @return      1 - the frequency offset update, 0 - the frequency offset is not update.
  */
+#if USE_ROM_LIB_A1
+#define efuse_calib_rf_freq  (*(unsigned char (*)(void))(0x000175e8))
+#elif USE_ROM_LIB_A2
+#define efuse_calib_rf_freq  (*(unsigned char (*)(void))(0x00015458))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define efuse_calib_rf_freq  (*(unsigned char (*)(void))(0x00017608))
+#else
 unsigned char efuse_calib_rf_freq(void);
 #endif
 

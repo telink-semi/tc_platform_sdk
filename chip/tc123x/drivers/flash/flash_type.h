@@ -31,9 +31,10 @@
 #include "flash_mid156085.h"	// P25Q16SU (untest)
 #include "flash_mid114485.h"    // P25D09U  (untest)
 #include "flash_mid1164c8.h"    // GD25WD10EGIG (untest)
-#include "flash_mid0114325e.h"	// ZB25WD80C
+#include "flash_mid0114325e.h"	// ZB25WD80C(ZG25WD80C)
 #include "flash_mid1260b3.h"	// UC25WD20 (untest)
 #include "flash_mid1360b3.h"	// UC25WD40IB (untest)
+#include "flash_mid124585.h"	// P25D24U (untest)
 /**
  * @brief		This function reads the status of flash.
  * @param[in] 	cmd	- the cmd of read status.
@@ -64,6 +65,9 @@ unsigned char flash_read_status(unsigned char cmd);
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 void flash_write_status(flash_status_typedef_e type , unsigned short data);
 

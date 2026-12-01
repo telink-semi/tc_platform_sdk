@@ -48,7 +48,7 @@ typedef char* VA_LIST;
  * @param[in]  byte  -  a byte need to print
  * @return     none.
  */
-#if !FLASH_SDK_ENABLE
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_
 #endif
 void io_putchar(unsigned char byte){

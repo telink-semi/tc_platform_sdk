@@ -24,13 +24,18 @@
 #ifndef DRIVER_FUNCTION_CONFIG_H_
 #define DRIVER_FUNCTION_CONFIG_H_
 
+
 /*
  * When flashing this version of the application SDK, enable this macro to access interfaces referenced via the ROM driver structure
  * through a dual-bin scheme using a structured approach, thereby conserving SRAM space.
  */
-#define FLASH_SDK_ENABLE         0
+#define FLASH_SDK_RAM_SAVE_EN          0
 
-
+/*
+ * When this application does not use the BLE protocol stack, please configure the corresponding S file and link file.
+ * After configuration, the BLE protocol stack-related data will not be moved to the RAM, thereby saving RAM space.
+ */
+#define FLASH_SDK_BLE_STACK_EN   		0	//Only for Robin A1, A3
 
 
 #endif /* DRIVER_FUNCTION_CONFIG_H_ */

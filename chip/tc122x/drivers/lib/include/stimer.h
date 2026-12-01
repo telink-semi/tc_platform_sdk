@@ -26,6 +26,7 @@
 
 #include "compiler.h"
 #include "register.h"
+#include "driver_func_cfg.h"
 
 /**********************************************************************************************************************
  *                                           global macro                                                             *
@@ -80,7 +81,15 @@ typedef enum
 /**********************************************************************************************************************
  *                                     global variable declaration                                                    *
  *********************************************************************************************************************/
+#if USE_ROM_LIB_A1
+#define g_track_32kcnt  (*(unsigned int *)(0x00841a78))
+#elif USE_ROM_LIB_A2
+#define g_track_32kcnt  (*(unsigned int *)(0x00841a08))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_track_32kcnt  (*(unsigned int *)(0x00841ac8))
+#else
 extern unsigned int g_track_32kcnt;
+#endif
 
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
@@ -190,24 +199,38 @@ static _always_inline unsigned int clock_time_exceed(unsigned int ref, unsigned 
     return ((unsigned int)(clock_time() - ref) > us * sys_tick_per_us);
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function performs to set delay time by us.
  * @param[in] microsec - need to delay.
  * @return    none
  */
+#if USE_ROM_LIB_A1
+#define sleep_us  (*(void (*)(unsigned int microsec))(0x00015080))
+#elif USE_ROM_LIB_A2
+#define sleep_us  (*(void (*)(unsigned int microsec))(0x00016774))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define sleep_us  (*(void (*)(unsigned int microsec))(0x000150d0))
+#else
 _attribute_ram_code_sec_noinline_ void sleep_us(unsigned int microsec);
+#endif
 
 /**
  * @brief     This function performs to set delay time by ms.
  * @param[in] millisec - need to delay.
  * @return    none
  */
+#if USE_ROM_LIB_A1
+#define sleep_ms  (*(void (*)(unsigned int millisec))(0x00015098))
+#elif USE_ROM_LIB_A2
+#define sleep_ms  (*(void (*)(unsigned int millisec))(0x0001678c))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define sleep_ms  (*(void (*)(unsigned int millisec))(0x000150e8))
+#else
 _attribute_ram_code_sec_noinline_ void sleep_ms(unsigned int millisec);
+#endif
 
 #define WaitUs				sleep_us
 #define WaitMs(t)			sleep_us((t)*1000)
-#endif
 
 /**********************************************************************************************************************
  *                          Internal interface, provided only for driver use.                                         *

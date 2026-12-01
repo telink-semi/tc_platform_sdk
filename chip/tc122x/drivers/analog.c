@@ -22,27 +22,29 @@
  *
  *******************************************************************************************************/
 #include "analog.h"
-
+#include "driver_func_cfg.h"
 #include "compiler.h"
 #include "register.h"
 #include "irq.h"
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief      This function serves to wait for analog register ready.
  * @param[in]  none.
  * @return     none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 static _always_inline void analog_wait(void)
 {
 	while(reg_ana_ctrl & FLD_ANA_BUSY){}
 }
+#endif
 
 /**
  * @brief      This function serves to analog register read.
  * @param[in]  addr - address need to be read.
  * @return     the result of read.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ unsigned char analog_read(unsigned char addr)
 {
 	unsigned char r = irq_disable();
@@ -55,6 +57,7 @@ _attribute_ram_code_sec_noinline_ unsigned char analog_read(unsigned char addr)
 	irq_restore(r);
 	return data;
 }
+#endif
 
 /**
  * @brief      This function serves to analog register write.
@@ -62,6 +65,7 @@ _attribute_ram_code_sec_noinline_ unsigned char analog_read(unsigned char addr)
  * @param[in]  v - the value need to be write.
  * @return     none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void analog_write(unsigned char addr, unsigned char v)
 {
 	unsigned char r = irq_disable();

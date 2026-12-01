@@ -27,6 +27,8 @@
 #include "string.h"
 #include "spi_i.h"
 #include "lib/include/sys.h"
+#include "driver_func_cfg.h"
+
 flash_handler_t flash_read_page = flash_read_data;
 flash_handler_t flash_write_page = flash_page_program;
 
@@ -34,20 +36,22 @@ flash_handler_t flash_write_page = flash_page_program;
  *												Primary interface
  ******************************************************************************************************************/
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief		This function to determine whether the flash is busy..
  * @return		1:Indicates that the flash is busy. 0:Indicates that the flash is free
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_ static inline int flash_is_busy(){
 	return mspi_read() & 0x01;		//the busy bit, pls check flash spec
 }
+#endif
 
 /**
  * @brief		This function serves to set flash write command.
  * @param[in]	cmd	- set command.
  * @return		none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ static void flash_send_cmd(unsigned char cmd){
 	mspi_high();
 	//10 NOP cycle about 1us at system clock of 48MHz
@@ -56,12 +60,14 @@ _attribute_ram_code_sec_noinline_ static void flash_send_cmd(unsigned char cmd){
 	mspi_write(cmd);
 	mspi_wait();
 }
+#endif
 
 /**
  * @brief		This function serves to send flash address.
  * @param[in]	addr	- the flash address.
  * @return		none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ static void flash_send_addr(unsigned int addr){
 	mspi_write((unsigned char)(addr>>16));
 	mspi_wait();
@@ -70,11 +76,13 @@ _attribute_ram_code_sec_noinline_ static void flash_send_addr(unsigned int addr)
 	mspi_write((unsigned char)(addr));
 	mspi_wait();
 }
+#endif
 
 /**
  * @brief     This function serves to wait flash done.(make this a asynchronous version).
  * @return    none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ static void flash_wait_done(void)
 {
 	flash_send_cmd(FLASH_READ_STATUS_CMD_LOWBYTE);
@@ -87,6 +95,7 @@ _attribute_ram_code_sec_noinline_ static void flash_wait_done(void)
 	}
 	mspi_high();
 }
+#endif
 
 /**
  * @brief 		This function is used to read data from flash or read the status of flash.
@@ -98,6 +107,11 @@ _attribute_ram_code_sec_noinline_ static void flash_wait_done(void)
  * @param[in]   data_len	- the length(in byte) of content needs to read out.
  * @return 		none.
  */
+#if USE_ROM_LIB_A1
+#define flash_mspi_read_ram  (*(void (*)(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char dummy_cnt, unsigned char *data, unsigned long data_len))(0x00017b44))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define flash_mspi_read_ram  (*(void (*)(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char dummy_cnt, unsigned char *data, unsigned long data_len))(0x00017b7c))
+#else
 _attribute_ram_code_sec_noinline_ void flash_mspi_read_ram(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char dummy_cnt, unsigned char *data, unsigned long data_len)
 {
 	unsigned char r = irq_disable();
@@ -125,6 +139,7 @@ _attribute_ram_code_sec_noinline_ void flash_mspi_read_ram(unsigned char cmd, un
 
 	irq_restore(r);
 }
+#endif
 
 /**
  * @brief 		This function is used to write data or status to flash.
@@ -136,6 +151,11 @@ _attribute_ram_code_sec_noinline_ void flash_mspi_read_ram(unsigned char cmd, un
  * @return 		none.
  * @note		important:  "data" must not reside at flash, such as constant string.If that case, pls copy to memory first before write.
  */
+#if USE_ROM_LIB_A1
+#define flash_mspi_write_ram  (*(void (*)(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char *data, unsigned long data_len))(0x00017bcc))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define flash_mspi_write_ram  (*(void (*)(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char *data, unsigned long data_len))(0x00017c04))
+#else
 _attribute_ram_code_sec_noinline_ void flash_mspi_write_ram(unsigned char cmd, unsigned long addr, unsigned char addr_en, unsigned char *data, unsigned long data_len)
 {
 	unsigned char r = irq_disable();
@@ -174,6 +194,9 @@ _attribute_ram_code_sec_noinline_ void flash_mspi_write_ram(unsigned char cmd, u
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_erase_sector(unsigned long addr)
 {
@@ -223,6 +246,9 @@ void flash_read_data(unsigned long addr, unsigned long len, unsigned char *buf)
  *              because xip function was disabled during spi flash access.
  *              to avoid this issue, a sram moving operation was added if the buf pointer passed in is flash addr, and the stack cost was defined by STACK_SIZE_FOR_FLASH_DATA.
  *              once the passed buffer len is larger than STACK_SIZE_FOR_FLASH_DATA, the program stalled for user debug.
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf)
 {
@@ -292,6 +318,9 @@ unsigned char flash_read_status(unsigned char cmd)
  *              Because the operation of the write state takes a long time, and the interface of the write state will close the interrupt,
  *              it is not suitable for the situation that needs to respond to the interrupt in a timely manner.
  *              By using a weak definition for this interface, the application layer can redefine the interface according to its own needs.
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 __attribute__((weak)) void flash_write_status(flash_status_typedef_e type , unsigned short data)
 {

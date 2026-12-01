@@ -35,7 +35,6 @@
 /**
  * @brief instruction delay
  */
-
 #define     _ASM_NOP_			asm("tnop")
 
 #define		CLOCK_DLY_1_CYC    _ASM_NOP_
@@ -51,6 +50,7 @@
 #define		CLOCK_DLY_20_CYC   CLOCK_DLY_10_CYC;CLOCK_DLY_10_CYC
 #define		CLOCK_DLY_40_CYC   CLOCK_DLY_20_CYC;CLOCK_DLY_20_CYC
 #define		CLOCK_DLY_80_CYC   CLOCK_DLY_40_CYC;CLOCK_DLY_40_CYC
+
 
 
 /**********************************************************************************************************************

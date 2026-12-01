@@ -24,7 +24,6 @@
 #pragma once
 
 #include "gpio.h"
-#include "lib/include/pm/pm_internal.h"
 
 
 /**
@@ -266,7 +265,7 @@ static _always_inline void pm_set_wakeup_src(SleepWakeupSrc_TypeDef wakeup_src)
 
 /**
  * @brief       This function configures a GPIO pin as the wake up pin.
- * @param[in]   pin - the pins can be set to all GPIO except PB0, PB1, PB3, PD4, PF0 and GPIOE groups.
+ * @param[in]   pin - the pins can be set to all GPIO except PF0~PF3.
  * @param[in]   pol - the wake up polarity of the pad pin(0: low-level wake up, 1: high-level wake up).
  * @param[in]   en  - enable or disable the wake up function for the pan pin(1: enable, 0: disable).
  * @return      none.
@@ -400,4 +399,4 @@ unsigned char flash_calib_voltage(unsigned int addr);
  *              Therefore, this interface cannot be called twice,
  *              and if it is called twice, the state will be fixed to one state, not the correct state.
  */
-_attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
+void pm_update_status_info(unsigned char clr_en);

@@ -27,7 +27,6 @@
 #include "watchdog.h"
 #include "driver_func_cfg.h"
 
-#if !FLASH_SDK_ENABLE
 
 static const wd_32k_gear_t g_wd_gears[] = {
     {WK_32K_CLK_WIDTH_256MS,      256},
@@ -36,14 +35,17 @@ static const wd_32k_gear_t g_wd_gears[] = {
     {WK_32K_CLK_WIDTH_8388608MS, 8388608},
 };
 
+
 /**
  * @brief     start 32k watchdog.
  * @return    none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void wd_32k_start(void)
 {
     analog_write(0x31, analog_read(0x31) | FLD_32K_WATCHDOG_EN);
 }
+#endif
 
 /**
  * @brief     stop 32k watchdog.
@@ -51,19 +53,23 @@ _attribute_ram_code_sec_noinline_ void wd_32k_start(void)
  * @note      -# the interface sys_init() must be called before this interface can be invoked.
  *            -# after calling this interface, wd_32k_get_status() will be cleared.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void wd_32k_stop(void)
 {
     analog_write(0x31, analog_read(0x31) & (~FLD_32K_WATCHDOG_EN));
 }
+#endif
 
 /**
  * @brief     feed 32k watch dog.
  * @return    none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void wd_32k_feed(void)
 {
     analog_write(0x2c, 0x80);
 }
+#endif
 
 /**
  * @brief     get 32k watchdog overflow status.
@@ -74,6 +80,7 @@ _attribute_ram_code_sec_noinline_ void wd_32k_feed(void)
  *                - software reboot(sys_reboot())/deep/deepretation/32k watchdog come back,the interface status remains;
  *                - power cyele/reset pin/vbus detect come back, the status of the interface is lost;
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ unsigned char wd_32k_get_status(void)
 {
     return (analog_read(0x2c) & 0x80);
@@ -85,18 +92,26 @@ _attribute_ram_code_sec_noinline_ unsigned char wd_32k_get_status(void)
  * @return    none.
  * @note      -# the interface sys_init() must be called before this interface can be invoked.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void wd_32k_clear_status(void)
 {
     analog_write(0x2c, 0x80);
 }
+#endif
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function set the watchdog trigger time.
  * @param[in] wd_32k_clk_sel - The gear positions of the 32K watch dog.
  * @param[in] wd_wd_32k_target - The number of ticks under this level.
  * @return    none.
  */
+#if USE_ROM_LIB_A1
+#define wd_32k_set_target_value  (*(void (*)(wd_32k_clk_sel_e wd_32k_clk_sel, unsigned char wd_32k_target))(0x00015348))
+#elif USE_ROM_LIB_A2
+#define wd_32k_set_target_value  (*(void (*)(wd_32k_clk_sel_e wd_32k_clk_sel, unsigned char wd_32k_target))(0x000171d4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define wd_32k_set_target_value  (*(void (*)(wd_32k_clk_sel_e wd_32k_clk_sel, unsigned char wd_32k_target))(0x00015438))
+#else
 _attribute_ram_code_sec_noinline_ void wd_32k_set_target_value(wd_32k_clk_sel_e wd_32k_clk_sel, unsigned char wd_32k_target)
 {
     unsigned char r = irq_disable();
@@ -105,6 +120,7 @@ _attribute_ram_code_sec_noinline_ void wd_32k_set_target_value(wd_32k_clk_sel_e 
     analog_write(0x31, (0x80|wd_32k_clk_sel|wd_32k_target));
     irq_restore(r);
 }
+#endif
 
 /**
  * @brief     This function set the watchdog trigger time.
@@ -115,32 +131,6 @@ _attribute_ram_code_sec_noinline_ void wd_32k_set_target_value(wd_32k_clk_sel_e 
  */
 _attribute_ram_code_sec_noinline_ void wd_32k_set_interval_ms(unsigned int period_ms)
 {
-#if 0
-    if(period_ms < 256)
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_256MS, 1);
-    }
-    else if(period_ms < 8064)//8192-128
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_256MS, (period_ms + 128) / 256);//256ms
-    }
-    else if(period_ms < 258048)//262144-4096
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_8192MS, (period_ms + 4096) / 8192);//8.2s
-    }
-    else if(period_ms < 8,257536)//8388608-131072
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_262144MS, (period_ms + 131072) / 262144);//4.4m
-    }
-    else if(period_ms < 264241152)//268435456-4194304
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_8388608MS, (period_ms + 4194304) / 8388608);//2.3h
-    }
-    else
-    {
-        wd_32k_set_target_value(WK_32K_CLK_WIDTH_8388608MS, 31);
-    }
-#else
     if (period_ms < 256) {
         wd_32k_set_target_value(WK_32K_CLK_WIDTH_256MS, 1);
         return;
@@ -157,6 +147,4 @@ _attribute_ram_code_sec_noinline_ void wd_32k_set_interval_ms(unsigned int perio
 
     /* period_ms exceeds all g_wd_gears, use max gear with max target */
     wd_32k_set_target_value(WK_32K_CLK_WIDTH_8388608MS, 31);
-#endif
 }
-#endif

@@ -34,23 +34,23 @@
 	and add the case of flash_midxxx_test() in user_init().
 
  	If add flash type, need pay attention to the read uid command and the bit number of status register.
-	Flash Type	uid CMD			MID		Company		Sector Erase Time(MAX)
-	ZB25WD40B	0x4b		0x13325E	ZB			500ms
-	ZB25WD40C	0x4b		0x0113325E	ZB			500ms
-	ZB25WD80B	0x4b		0x14325E	ZB			500ms
-	ZB25WD80C	0x4b		0x0114325E	ZB			500ms
-	GD25LD05C	0x4b(AN)	0x1060C8	GD			500ms
-	GD25LD40C	0x4b		0x1360C8	GD			500ms
-	GD25LD40E	0x4b		0x1360C8	GD			500ms
-	GD25LD80C	0x4b(AN)	0x1460C8	GD			500ms
-	GD25LD80E	0x4b(AN)	0x1460C8	GD			500ms
-	GD25LE80C	0x4b		0x1460C8	GD			300ms
-	GD25LQ80C	0x4b		0x1460C8	GD			300ms
-	MD25D40D	0x4b(AN)	0x134051	GD			400ms
-	P25Q40L		0x4b		0x136085	PUYA		12ms
-	P25D40SU    0x4b        0x136085    PUYA        12ms
-	TH25D40LA	0x4b		0x1360EB	TH			12ms
-	TH25D40UA	0x4b		0x1360EB	TH			12ms
+	Flash Type            uid CMD   MID         Company Sector Erase Time(MAX)
+	ZB25WD40B             0x4b      0x13325E    ZB      500ms
+	ZB25WD40C(ZG25WD40C)  0x4b      0x0113325E  ZB      500ms
+	ZB25WD80B             0x4b      0x14325E    ZB      500ms
+	ZB25WD80C(ZG25WD80C)  0x4b      0x0114325E  ZB      500ms
+	GD25LD05C             0x4b(AN)  0x1060C8    GD      500ms
+	GD25LD40C             0x4b      0x1360C8    GD      500ms
+	GD25LD40E             0x4b      0x1360C8    GD      500ms
+	GD25LD80C             0x4b(AN)  0x1460C8    GD      500ms
+	GD25LD80E             0x4b(AN)  0x1460C8    GD      500ms
+	GD25LE80C             0x4b      0x1460C8    GD      300ms
+	GD25LQ80C             0x4b      0x1460C8    GD      300ms
+	MD25D40D              0x4b(AN)  0x134051    GD      400ms
+	P25Q40L               0x4b      0x136085    PUYA    12ms
+	P25D40SU              0x4b      0x136085    PUYA    12ms
+	TH25D40LA             0x4b      0x1360EB    TH      12ms
+	TH25D40UA             0x4b      0x1360EB    TH      12ms
 
 	The uid of the early ZB25WD40B (mid is 0x13325E) is 8 bytes. If you read 16 bytes of uid,
 	the next 8 bytes will be read as 0xff. Later, the uid of ZB25WD40B has been switched to 16 bytes.

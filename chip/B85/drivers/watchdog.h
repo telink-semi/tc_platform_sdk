@@ -65,3 +65,27 @@ static inline void wd_clear(void)
 	reg_tmr_sta = FLD_TMR_STA_WD;
 }
 
+/**
+ * @brief     get watchdog reboot status.
+ * @return    watchdog reboot status.
+ * @note      -# After the timer watchdog reboot returns, the status is set to 1, and must be cleared by wd_clear_status()
+ *               before the mcu enters the next state, otherwise, the next status judgment of the mcu will be affected;
+ *            -# When the status is set to 1, if it is not cleared by calling wd_clear_status():
+ *                - software reboot(sys_reboot())/timer watchdog come back, the interface status remains;
+ *                - power cycle/reset pin/vbus detect come back, the status of the interface is lost;
+ */
+static inline unsigned char wd_get_status(void)
+{
+	return (reg_wdt_status & FLD_WDT_REBOOT_STATUS);
+}
+
+/**
+ * @brief     clear watchdog reboot status.
+ * @return    none
+ * @note      write 1 to clear wdt reboot status;
+ */
+static inline void wd_clear_status(void)
+{
+	reg_wdt_status |= FLD_WDT_REBOOT_STATUS;
+}
+

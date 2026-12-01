@@ -172,6 +172,9 @@ _attribute_ram_code_sec_noinline_ void flash_mspi_write_ram(unsigned char cmd, u
  *              Risk description: When the chip power supply voltage is relatively low, due to the unstable power supply,
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_erase_sector(unsigned long addr)
 {
@@ -221,6 +224,9 @@ void flash_read_data(unsigned long addr, unsigned long len, unsigned char *buf)
  *              because xip function was disabled during spi flash access.
  *              to avoid this issue, a sram moving operation was added if the buf pointer passed in is flash addr, and the stack cost was defined by STACK_SIZE_FOR_FLASH_DATA.
  *              once the passed buffer len is larger than STACK_SIZE_FOR_FLASH_DATA, the program stalled for user debug.
+ *
+ *              Attention: The erase/write endurance of the flash data area is 100,000 cycles, and read operations do not affect the endurance.
+ *              For applications that frequently update data, please adopt a wear-leveling strategy to avoid a single area exceeding the endurance limit.
  */
 void flash_page_program(unsigned long addr, unsigned long len, unsigned char *buf)
 {
@@ -290,6 +296,9 @@ unsigned char flash_read_status(unsigned char cmd)
  *              Because the operation of the write state takes a long time, and the interface of the write state will close the interrupt,
  *              it is not suitable for the situation that needs to respond to the interrupt in a timely manner.
  *              By using a weak definition for this interface, the application layer can redefine the interface according to its own needs.
+ *
+ *              Attention: The erase/write endurance of the status registers is 100,000 cycles, and read operations do not affect the endurance.
+ *              Exceeding this limit may cause the status register data to be stored incorrectly, please avoid unnecessary frequent writes.
  */
 __attribute__((weak)) void flash_write_status(flash_status_typedef_e type , unsigned short data)
 {

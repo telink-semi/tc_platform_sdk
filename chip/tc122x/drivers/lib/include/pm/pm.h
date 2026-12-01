@@ -147,7 +147,15 @@ typedef struct{
     unsigned char rsvd0;
     unsigned char rsvd;
 }misc_para_t;
+#if USE_ROM_LIB_A1
+#define blt_miscParam  (*(misc_para_t *)(0x00841868))
+#elif USE_ROM_LIB_A2
+#define blt_miscParam  (*(misc_para_t *)(0x008417a4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define blt_miscParam  (*(misc_para_t *)(0x008418e8))
+#else
 extern  _attribute_aligned_(4) misc_para_t              blt_miscParam;
+#endif
 
 
 typedef int (*suspend_handler_t)(void);
@@ -163,8 +171,15 @@ typedef struct
     unsigned short deep_early_wakeup_time_us;     /**< deep_early_wakeup_time_us = suspend_ret_r_delay_us*/
     unsigned short sleep_min_time_us;             /**< sleep_min_time_us = suspend_early_wakeup_time_us + 200*/
 } pm_early_wakeup_time_us_s;
-
+#if USE_ROM_LIB_A1
+#define g_pm_early_wakeup_time_us  (*(volatile pm_early_wakeup_time_us_s *)(0x0084184c))
+#elif USE_ROM_LIB_A2
+#define g_pm_early_wakeup_time_us  (*(volatile pm_early_wakeup_time_us_s *)(0x00841788))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_pm_early_wakeup_time_us  (*(volatile pm_early_wakeup_time_us_s *)(0x008418cc))
+#else
 extern volatile pm_early_wakeup_time_us_s g_pm_early_wakeup_time_us;
+#endif
 
 /**
  * @brief   hardware delay time
@@ -174,8 +189,15 @@ typedef struct
     unsigned short deep_r_delay_cycle;           /**< hardware delay time ,deep_ret_r_delay_us = deep_r_delay_cycle * 1/16k */
     unsigned short suspend_ret_r_delay_cycle;    /**< hardware delay time ,suspend_ret_r_delay_us = suspend_ret_r_delay_cycle * 1/16k */
 } pm_r_delay_cycle_s;
-
+#if USE_ROM_LIB_A1
+#define g_pm_r_delay_cycle  (*(volatile pm_r_delay_cycle_s *)(0x00841840))
+#elif USE_ROM_LIB_A2
+#define g_pm_r_delay_cycle  (*(volatile pm_r_delay_cycle_s *)(0x0084177c))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define g_pm_r_delay_cycle  (*(volatile pm_r_delay_cycle_s *)(0x008418c0))
+#else
 extern volatile pm_r_delay_cycle_s g_pm_r_delay_cycle;
+#endif
 
 /**
  * @brief   sleep wake up status
@@ -187,7 +209,15 @@ typedef struct
     unsigned char wakeup_src;
     unsigned char mcu_status;
 }pm_para_t;
+#if USE_ROM_LIB_A1
+#define pmParam (*(pm_para_t *)(0x00841fc4))
+#elif USE_ROM_LIB_A2
+#define pmParam (*(pm_para_t *)(0x00841da8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define pmParam (*(pm_para_t *)(0x00841fcc))
+#else
 extern _attribute_aligned_(4) pm_para_t pmParam;
+#endif
 
 /**
  * @brief      This function serves to determine whether mcu is waked up from deep retention.
@@ -243,7 +273,6 @@ static _always_inline void pm_set_wakeup_src(SleepWakeupSrc_TypeDef wakeup_src)
     analog_write(areg_0x25, (analog_read(areg_0x25) & 0xf8) | wakeup_src);
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief       This function configures a GPIO pin as the wake up pin.
  * @param[in]   pin - the pins can be set to all GPIO except PB0, PB1, PB3, PD4, PF0 and GPIOE groups.
@@ -251,6 +280,13 @@ static _always_inline void pm_set_wakeup_src(SleepWakeupSrc_TypeDef wakeup_src)
  * @param[in]   en  - enable or disable the wake up function for the pan pin(1: enable, 0: disable).
  * @return      none.
  */
+#if USE_ROM_LIB_A1
+#define cpu_set_gpio_wakeup  (*(void (*)(GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en))(0x00017a90))
+#elif USE_ROM_LIB_A2
+#define cpu_set_gpio_wakeup  (*(void (*)(GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en))(0x00014768))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define cpu_set_gpio_wakeup  (*(void (*)(GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en))(0x00017ac8))
+#else
 void cpu_set_gpio_wakeup(GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en);
 #endif
 
@@ -290,7 +326,6 @@ void pm_set_xtal_stable_timer_param(unsigned int delay_us, unsigned int loopnum,
  */
 void cpu_stall_wakeup(irq_list_e irq_mask);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief      This function serves to set the working mode of MCU based on 32k rc,e.g. suspend mode, deepsleep mode, deepsleep with SRAM retention mode and shutdown mode.
  * @param[in]  sleep_mode - sleep mode type select.
@@ -303,7 +338,15 @@ void cpu_stall_wakeup(irq_list_e irq_mask);
                              64~0xffffffff, and the corresponding sleep time is approximately: 2ms~37hours.It cannot go to sleep normally when it exceeds this range.
  * @return     indicate whether the cpu is wake up successful.
  */
+#if USE_ROM_LIB_A1
+#define cpu_sleep_wakeup_32k_rc  (*(int (*)(SleepMode_TypeDef sleep_mode, SleepWakeupSrc_TypeDef wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int wakeup_tick))(0x000146ec))
+#elif USE_ROM_LIB_A2
+#define cpu_sleep_wakeup_32k_rc  (*(int (*)(SleepMode_TypeDef sleep_mode, SleepWakeupSrc_TypeDef wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int wakeup_tick))(0x00014884))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define cpu_sleep_wakeup_32k_rc  (*(int (*)(SleepMode_TypeDef sleep_mode, SleepWakeupSrc_TypeDef wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int wakeup_tick))(0x0001472c))
+#else
 int  cpu_sleep_wakeup_32k_rc(SleepMode_TypeDef sleep_mode,  SleepWakeupSrc_TypeDef wakeup_src, pm_wakeup_tick_type_e wakeup_tick_type, unsigned int  wakeup_tick);
+#endif
 
 #define cpu_sleep_wakeup(sleep_mode, wakeup_src, wakeup_tick)  cpu_sleep_wakeup_32k_rc(sleep_mode, wakeup_src, PM_TICK_STIMER, wakeup_tick)
 
@@ -312,8 +355,9 @@ int  cpu_sleep_wakeup_32k_rc(SleepMode_TypeDef sleep_mode,  SleepWakeupSrc_TypeD
  *          The code is placed in the ram code section, in order to shorten the time.
  * @return  none.
  */
+#if !(USE_ROM_LIB_A1 || USE_ROM_LIB_A2 || USE_ROM_LIB_A3 || USE_ROM_LIB_A4)
 _attribute_ram_code_sec_noinline_ void pm_stimer_recover_32k_rc(void);
-
+#endif
 
 /**
  * @brief       This function serves to update wakeup status.
@@ -327,7 +371,15 @@ _attribute_ram_code_sec_noinline_ void pm_stimer_recover_32k_rc(void);
  *              Therefore, this interface cannot be called twice,
  *              and if it is called twice, the state will be fixed to one state, not the correct state.
  */
+#if USE_ROM_LIB_A1
+#define pm_update_status_info  (*(void (*)(unsigned char clr_en))(0x00014648))
+#elif USE_ROM_LIB_A2
+#define pm_update_status_info  (*(void (*)(unsigned char clr_en))(0x000147d0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define pm_update_status_info  (*(void (*)(unsigned char clr_en))(0x00014680))
+#else
 _attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
+#endif
 
 /********************************************************************************************************
  *                                          internal
@@ -340,5 +392,12 @@ _attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_e
  * @param[in]   reboot_reason  - The bit to be configured in the power on buffer.
  * @return      none.
  */
+#if USE_ROM_LIB_A1
+#define pm_sys_reboot_with_reason  (*(void (*)(pm_sw_reboot_reason_e reboot_reason))(0x000146d0))
+#elif USE_ROM_LIB_A2
+#define pm_sys_reboot_with_reason  (*(void (*)(pm_sw_reboot_reason_e reboot_reason))(0x00014868))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define pm_sys_reboot_with_reason  (*(void (*)(pm_sw_reboot_reason_e reboot_reason))(0x00014710))
+#else
 _attribute_ram_code_sec_noinline_ void pm_sys_reboot_with_reason(pm_sw_reboot_reason_e reboot_reason);
 #endif

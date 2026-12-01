@@ -187,6 +187,11 @@ enum{
 	FLD_SCLK_HS_SEL =			BIT(7),
 };
 
+#define reg_clk_sel_ext			REG_ADDR8(0x70)
+enum{
+	FLD_SCLK_HS_SEL_EXT =		BIT(0),
+};
+
 #define reg_i2s_step            REG_ADDR8(0x67)
 enum{
     FLD_I2S_STEP                = BIT_RNG(0,6),
@@ -590,6 +595,8 @@ enum {
 #define reg_gpio_pc_setting2	REG_ADDR32(GPIO_BASE_ADDR+0x14)
 #define reg_gpio_pd_setting1	REG_ADDR32(GPIO_BASE_ADDR+0x18)
 #define reg_gpio_pd_setting2	REG_ADDR32(GPIO_BASE_ADDR+0x1c)
+#define reg_gpio_pe_setting1	REG_ADDR32(GPIO_BASE_ADDR+0x20)
+#define reg_gpio_pe_setting2	REG_ADDR32(GPIO_BASE_ADDR+0x24)
 #define reg_gpio_pf_setting1	REG_ADDR32(GPIO_BASE_ADDR+0x28)
 #define reg_gpio_pf_setting2	REG_ADDR32(GPIO_BASE_ADDR+0x2c)
 
@@ -1844,6 +1851,7 @@ enum
     FLD_RF_HPMC_GAIN_H = BIT_RNG(0, 2),
 };
 
+#define reg_rf_fcal_rdbk   REG_ADDR16(REG_AURA_BASE + 0xc0)
 #define reg_rf_fcal_rdbk_0 REG_ADDR8(REG_AURA_BASE + 0xc0)
 
 enum

@@ -50,13 +50,18 @@ unsigned char rand_uchar(void);
  */
 unsigned short rand_ushort(void);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function performs to get one unsigned int random number
  * @param[in] none.
  * @return    the value of one random number.
  */
+#if USE_ROM_LIB_A1
+#define rand  (*(unsigned int (*)(void))(0x000179a4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rand  (*(unsigned int (*)(void))(0x00017a14))
+#else
 unsigned int rand(void);
+#endif
 
 /**
  * @brief     This function performs to get a serial of random number.
@@ -64,5 +69,13 @@ unsigned int rand(void);
  * @param[in]  data - the first address of buffer store random number in
  * @return    the result of a serial of random number.
  */
+#if USE_ROM_LIB_A1
+#define generateRandomNum  (*(void (*)(int len, unsigned char *data))(0x000179c0))
+#elif USE_ROM_LIB_A2
+#define generateRandomNum  (*(void (*)(int len, unsigned char *data))(0x0001718c))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define generateRandomNum  (*(void (*)(int len, unsigned char *data))(0x00017a30))
+#else
 void generateRandomNum(int len, unsigned char *data);
 #endif
+

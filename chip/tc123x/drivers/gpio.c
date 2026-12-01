@@ -199,7 +199,7 @@ void gpio_shutdown(GPIO_PinTypeDef pin)
  * @param[in]  none
  * @return     none.
  */
-static void gpio_analog_resistance_init(void)
+static _attribute_no_inline_ void gpio_analog_resistance_init(void)
 {
 	analog_write (0x18,  PULL_WAKEUP_SRC_PA0 |
 						(PULL_WAKEUP_SRC_PA1<<2) |

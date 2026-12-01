@@ -52,13 +52,20 @@ typedef enum
 /**********************************************************************************************************************
  *                                     global variable declaration                                                    *
  *********************************************************************************************************************/
+#if USE_ROM_LIB_A1
+#define system_clk_type  (*(unsigned char *)(0x00841874))
+#elif USE_ROM_LIB_A2
+#define system_clk_type  (*(unsigned char *)(0x008417b4))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define system_clk_type  (*(unsigned char *)(0x008418f8))
+#else
 extern unsigned char system_clk_type;
+#endif
 
 /**********************************************************************************************************************
  *                                      global function prototype                                                     *
  *********************************************************************************************************************/
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief       This function to get the system clock source.
  * @param[in]   none
@@ -78,6 +85,13 @@ static inline int clock_get_system_clk(void)
  *                  The usage rules of 24m rc, please refer to the rc_24m_cal() for details.
  *                  If do not want this logic, you can check the usage and precautions of clock_init_calib_24m_rc_cfg().
  */
+#if USE_ROM_LIB_A1
+#define clock_init  (*(void (*)(SYS_CLK_TypeDef SYS_CLK))(0x00014c48))
+#elif USE_ROM_LIB_A2
+#define clock_init  (*(void (*)(SYS_CLK_TypeDef SYS_CLK))(0x00014fb8))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define clock_init  (*(void (*)(SYS_CLK_TypeDef SYS_CLK))(0x00014c90))
+#else
 _attribute_ram_code_sec_noinline_ void clock_init(SYS_CLK_TypeDef SYS_CLK);
 #endif
 
@@ -88,7 +102,6 @@ _attribute_ram_code_sec_noinline_ void clock_init(SYS_CLK_TypeDef SYS_CLK);
  */
 void clock_32k_init(CLK_32K_TypeDef src);
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function performs to select 24M as the system clock source.
  * @param[in] none.
@@ -101,7 +114,15 @@ void clock_32k_init(CLK_32K_TypeDef src);
  *            3. If the 24m rc is more accurate, the oscillator will start up faster after waking up. If it is not accurate, the oscillator may not start
  *                  up after waking up.Therefore, regular calibration is needed to prevent the impact of temperature changes.
  */
+#if USE_ROM_LIB_A1
+#define rc_24m_cal  (*(void (*)(void))(0x000173c8))
+#elif USE_ROM_LIB_A2
+#define rc_24m_cal  (*(void (*)(void))(0x00014ed0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rc_24m_cal  (*(void (*)(void))(0x000173e8))
+#else
 void rc_24m_cal(void);
+#endif
 
 /**
  * @brief     This function performs to select 32K as the system clock source.
@@ -112,20 +133,43 @@ void rc_24m_cal(void);
  *                  sleep time is obtained through tracking way and will not affected by 32K RC deviation. So in this scenario, it is necessary to 
  *                  calibrate once when power-on (to prevent significant frequency deviation caused by 32K RC), and regular calibration is not necessary.
  */
+#if USE_ROM_LIB_A1
+#define rc_32k_cal  (*(void (*)(void))(0x000173e6))
+#elif USE_ROM_LIB_A2
+#define rc_32k_cal  (*(void (*)(void))(0x00014ef0))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define rc_32k_cal  (*(void (*)(void))(0x00017406))
+#else
 void rc_32k_cal(void);
+#endif
 
 /**
  * @brief  This function serves to get the 32k tick.
  * @param  none.
  * @return variable of 32k tick.
  */
+#if USE_ROM_LIB_A1
+#define pm_get_32k_tick  (*(unsigned int (*)(void))(0x00014c00))
+#elif USE_ROM_LIB_A2
+#define pm_get_32k_tick  (*(unsigned int (*)(void))(0x00014f6c))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define pm_get_32k_tick  (*(unsigned int (*)(void))(0x00014c48))
+#else
 _attribute_ram_code_sec_noinline_ unsigned int pm_get_32k_tick(void);
+#endif
 
 /**
  * @brief  This function serves to set the 32k tick.
  * @param  tick - the value of to be set to 32k.
  * @return none.
  */
+#if USE_ROM_LIB_A1
+#define cpu_set_32k_tick  (*(void (*)(unsigned int tick))(0x00014ba8))
+#elif USE_ROM_LIB_A2
+#define cpu_set_32k_tick  (*(void (*)(unsigned int tick))(0x00014f10))
+#elif USE_ROM_LIB_A3 || USE_ROM_LIB_A4
+#define cpu_set_32k_tick  (*(void (*)(unsigned int tick))(0x00014bf0))
+#else
 _attribute_ram_code_sec_noinline_ void cpu_set_32k_tick(unsigned int tick);
 #endif
 
@@ -159,7 +203,6 @@ static _always_inline void clock_restore_clock_config(unsigned char cfg)
     reg_clk_sel = cfg;
 }
 
-#if !FLASH_SDK_ENABLE
 /**
  * @brief     This function performs to configure whether to calibrate the 24m rc in the clock_init() when power-on or wakeup from deep sleep mode.
  *              If wakeup from deep retention sleep mode will not calibrate.
@@ -169,4 +212,4 @@ static _always_inline void clock_restore_clock_config(unsigned char cfg)
  * @note      This function will not take effect until it is called before clock_init(). 
  */
 void clock_init_calib_24m_rc_cfg(char calib_flag);
-#endif
+
