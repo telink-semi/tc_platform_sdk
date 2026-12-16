@@ -1,6 +1,8 @@
 {
   "name": "TC_PLATFORM_SDK_123X",
   "language": "c",
+  "source_link_order": "legacy",
+  "target_output_layout": "legacy",
   "toolchain_path": "",
   "toolchainName": "TC32-GCC Toolchain",
   "targets": [
@@ -59,7 +61,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -132,7 +134,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AES_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -205,7 +207,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ALG_REG_DEMO   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -279,7 +281,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AUDIO_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -352,7 +354,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_EMI_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -425,7 +427,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -498,7 +500,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   FLASH_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -571,7 +573,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -644,7 +646,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -717,7 +719,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -790,7 +792,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -863,7 +865,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -936,7 +938,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1009,7 +1011,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1082,7 +1084,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1155,7 +1157,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SRAM_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1228,7 +1230,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   STIMER_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1301,7 +1303,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Timer_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1374,7 +1376,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1447,7 +1449,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   TC_PLATFORM_SDK_123X"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/tc123x/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

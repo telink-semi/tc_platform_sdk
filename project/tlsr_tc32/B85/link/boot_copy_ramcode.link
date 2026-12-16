@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    boot_copy_ramcode.link
  *
- * @brief   This is the link file for B85
+ * @brief   This is the link file for Telink MCU
  *
  * @author  Driver Group
  * @date    2022

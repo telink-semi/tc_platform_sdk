@@ -25,16 +25,6 @@
 #define _CALIBRATION_H_
 
 /**
- * @brief        This function servers to get data from EFUSE. EFUSE default value is 0. The EFUSE address range is 0~32 bytes.
- * @param[in]    addr - the start address of the EFUSE location.
- * @param[in]    buf  - the start address of the buffer.
- * @param[in]    len  - the length(in byte) of content needs to read out from EFUSE.
- * @return       1: operation completed.
- *               0: operation fail.
- */
-unsigned char efuse_read(unsigned char addr, unsigned char *buff, unsigned char len);
-
-/**
  * @brief		This function is used to calibrate the user's parameters.
  * 				This function is to read the calibration value stored in efuse,
  * 				and use the calibration value to configure the chip to improve chip performance.

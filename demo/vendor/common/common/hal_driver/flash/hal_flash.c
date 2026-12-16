@@ -26,6 +26,7 @@
 #include "lib/include/flash_lib.h"
 #endif
 
+#if !FLASH_SDK_RAM_SAVE_EN
 extern const flash_hal_handler_t flash_list[];
 extern const unsigned int FLASH_CNT;
 flash_hal_handler_t g_flash_handler = {0};
@@ -116,3 +117,4 @@ unsigned char hal_flash_unlock(void)
     }
     return 3;
 }
+#endif

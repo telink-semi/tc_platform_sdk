@@ -1,7 +1,107 @@
+## V3.6.1
+
+### Version
+* SDK Version: tc_platform_sdk V3.6.1
+* Chip Version
+  - B80:  TLSR8208/TLSR8373
+  - B80B: TLSR8208 Version B
+  - B85:  TLSR825x/TLSR8359
+  - B87:  TLSR827x/TLSR8355
+  - TC321X(B0/A1/A0)
+  - TC122X(A1/A2/A3)
+  - TC123X(A0)
+* Hardware EVK Version
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321X: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_1
+
+* Toolchain Version
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2/A3), TC123X(A0): TC32 ELF GCC4.3
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* N/A
+### BREAKING CHANGES
+* **common**
+  * (TC321X) Adjustment to the default branch of the chip version compatibility check: when no known version is matched, the default path is changed from the legacy configuration to the latest known version configuration, allowing subsequent new chip versions to automatically inherit this default path.(merge_requests/@1123)
+* **efuse**
+   * (TC122X): The efuse_read interface is not supported.
+### Features
+* N/A
+### Refactoring
+* N/A
+### Features
+* **pm**
+  * (B85/B87) Added the pm_set_soft_reboot_status_en() interface, which is used to enable the recording of software reboot reasons. Once enabled, pm_update_status_info() can query it. Note that if you want to use this feature, the pm_set_soft_reboot_status_en interface must be called before PLATFORM_INIT. (merge_requests/@1121)
+### Refactoring
+* **pwm**
+  * (TC123X): Adapted the PWM demo for TC123X compatibility by selecting the PWM pin mux configuration based on the chip macro, and updated the example to call `pwm_start()` to start the output.
+
+### Performance Improvements
+* N/A
+
+### 版本
+* SDK 版本: tc_platform_sdk V3.6.1
+* 芯片版本
+  - B80:  TLSR8208/TLSR8373
+  - B80B: TLSR8208 Version B
+  - B85:  TLSR825x/TLSR8359
+  - B87:  TLSR827x/TLSR8355
+  - TC321X(B0/A1/A0)
+  - TC122X(A1/A2/A3)
+  - TC123X(A0)
+* 硬件评估板版本
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321X: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_1
+  
+* 工具链版本
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2/A3), TC123X(A0): TC32 ELF GCC4.3 
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* N/A
+### BREAKING CHANGES
+* **common**
+  * (TC321X): 芯片版本兼容判断默认分支调整,未命中已知版本时，默认路径由旧版本配置改为最新已知版本配置，后续新增芯片版本自动继承该默认路径。
+* **efuse**
+  * (TC122X): 不开放 efuse_read接口。
+### Features
+* N/A
+### Refactoring
+* N/A
+### Features
+* **pm**
+  * (B85/B87) 新增 pm_set_soft_reboot_status_en() 接口，用于使能软件复位原因记录，使能后可由 pm_update_status_info() 查询；注意若希望使用此功能，使能接口pm_set_soft_reboot_status_en务必需在 PLATFORM_INIT 前调用(merge_requests/@1121)
+### Refactoring
+* **pwm**
+  * (TC123X): 对 PWM Demo 做 TC123X 兼容性处理，按芯片宏区分 PWM 引脚复用配置，并调整示例补充 `pwm_start()` 启动输出。
+### Performance Improvements
+* N/A
+---
+
 ## V3.6.0
 
 ### Version
-* SDK Version: tc_platform_sdk V3.6.0
+* SDK Version: tc_platform_sdk V3.6.0(**Future chip versions are not supported. Do not use this version**)
 * Chip Version
   - B80:  TLSR8208/TLSR8373
   - B80B: TLSR8208 Version B
@@ -69,7 +169,7 @@
   * (B80/B85/B87/B89/TC321X/TC122X/TC123X) Add `_attribute_no_inline_` to `gpio_analog_resistance_init` to prevent it from being inlined into `gpio_init` in `.ram_code`, and use `reg_gpio_pe_setting1/setting2` for the PE group configuration, to reduce `.ram_code` usage. (merge_requests/@1085)
 
 ### 版本
-* SDK 版本: tc_platform_sdk V3.6.0
+* SDK 版本: tc_platform_sdk V3.6.0(**未做未来芯片版本兼容，请勿使用该版本**)
 * 芯片版本
   - B80:  TLSR8208/TLSR8373
   - B80B: TLSR8208 Version B
@@ -174,7 +274,8 @@
 ### Features
 * **calibration**
   * (TC123X) Add logic to read calibration values and IEEE address from the 256KB Flash.(merge_requests/@1071)
-
+* **pm**
+  * (B85) Add update function to update status info.(merge_requests/@1075)
 ### Refactoring
 * N/A
 
@@ -213,14 +314,14 @@
 ### BREAKING CHANGES
 * N/A
 ### Features
-* N/A
+* **pm**
+  * (B85) 增加启动原因接口.(merge_requests/@1075)
 ### Refactoring
 * **calibration**
   * (TC123X) 增加从 256K 容量的 flash 中读取校准值和 ieee 地址值的逻辑.(merge_requests/@1071)
 ### Performance Improvements
 * N/A
 ---
-
 ## V3.5.1
 
 ### Version

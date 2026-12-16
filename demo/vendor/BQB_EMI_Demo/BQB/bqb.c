@@ -215,7 +215,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 					rf_set_ble_1M_NO_PN_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
+#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
 					rf_fast_settle_set_val(&fs_cv_1m);
 #endif
 					rf_set_preamble_len(BQB_PREAMBLE_LEN+0x40); //add by junwei
@@ -240,7 +240,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 						rf_set_ble_1M_NO_PN_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
+#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
 					rf_fast_settle_set_val(&fs_cv_1m);
 #endif
 						rsp = 0;
@@ -252,7 +252,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 						rf_set_ble_2M_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
+#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
 					rf_fast_settle_set_val(&fs_cv_2m);
 #endif
 						rsp = 0;

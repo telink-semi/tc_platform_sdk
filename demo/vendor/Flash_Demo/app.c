@@ -400,6 +400,71 @@ void flash_mid146085_test(void)
 }
 #endif
 
+#if (MCU_CORE_TC321X)
+void flash_mid1340c4_test(void)
+{
+	int i;
+	status1 = flash_read_status_mid1340c4();
+	flash_lock_mid1340c4(FLASH_LOCK_LOW_64K_MID1340C4);
+	status2 = flash_read_status_mid1340c4();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.lock_check = 1;
+	flash_unlock_mid1340c4();
+	status3 = flash_read_status_mid1340c4();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.unlock_err = 1;
+			while(1);
+		}
+	}
+	check_status.unlock_check = 1;
+
+	flash_erase_otp_mid1340c4(FLASH_SECURITY_ADDR1);
+	flash_read_otp_mid1340c4(FLASH_SECURITY_ADDR1,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.otp_erase_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_erase_check = 1;
+
+	flash_write_otp_mid1340c4(FLASH_SECURITY_ADDR1,FLASH_BUFF_LEN,(unsigned char *)Flash_Write_Buff);
+	flash_read_otp_mid1340c4(FLASH_SECURITY_ADDR1,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_write_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_write_check = 1;
+
+#if FLASH_OTP_LOCK
+	status4 = flash_read_status_mid1340c4();
+	flash_lock_otp_mid1340c4(FLASH_LOCK_OTP_0x000000_1024B_MID1340C4);
+	status5 = flash_read_status_mid1340c4();
+	flash_erase_otp_mid1340c4(FLASH_SECURITY_ADDR1);
+	flash_read_otp_mid1340c4(FLASH_SECURITY_ADDR1,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_lock_check = 1;
+#endif
+}
+#endif
+
 #if (MCU_CORE_TC321X || MCU_CORE_TC123X)
 void flash_mid1471cd_test(void)
 {
@@ -454,6 +519,71 @@ void flash_mid1471cd_test(void)
 	status5 = flash_read_status_mid1471cd();
 	flash_erase_otp_mid1471cd(FLASH_SECURITY_ADDR);
 	flash_read_otp_mid1471cd(FLASH_SECURITY_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_lock_check = 1;
+#endif
+}
+#endif
+
+#if (MCU_CORE_TC321X)
+void flash_mid1371cd_test(void)
+{
+	int i;
+	status1 = flash_read_status_mid1371cd();
+	flash_lock_mid1371cd(FLASH_LOCK_LOW_64K_MID1371CD);
+	status2 = flash_read_status_mid1371cd();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.lock_check = 1;
+	flash_unlock_mid1371cd();
+	status3 = flash_read_status_mid1371cd();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.unlock_err = 1;
+			while(1);
+		}
+	}
+	check_status.unlock_check = 1;
+
+	flash_erase_otp_mid1371cd(FLASH_SECURITY_ADDR);
+	flash_read_otp_mid1371cd(FLASH_SECURITY_ADDR,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.otp_erase_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_erase_check = 1;
+
+	flash_write_otp_mid1371cd(FLASH_SECURITY_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Write_Buff);
+	flash_read_otp_mid1371cd(FLASH_SECURITY_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_write_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_write_check = 1;
+
+#if FLASH_OTP_LOCK
+	status4 = flash_read_status_mid1371cd();
+	flash_lock_otp_mid1371cd(FLASH_LOCK_OTP_0x001000_512B_MID1371CD);
+	status5 = flash_read_status_mid1371cd();
+	flash_erase_otp_mid1371cd(FLASH_SECURITY_ADDR);
+	flash_read_otp_mid1371cd(FLASH_SECURITY_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
 	for(i=0; i<FLASH_BUFF_LEN; i++){
 		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
 			err_status.otp_lock_err = 1;
@@ -1185,6 +1315,71 @@ void flash_mid1360b3_test(void)
 	check_status.otp_lock_check = 1;
 #endif
 }
+
+void flash_mid124585_test(void)
+{
+	int i;
+
+	status1 = flash_read_status_mid124585();
+	flash_lock_mid124585(FLASH_LOCK_LOW_128K_MID124585);
+	status2 = flash_read_status_mid124585();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.lock_check = 1;
+
+	flash_unlock_mid124585();
+	status3 = flash_read_status_mid124585();
+	flash_erase_sector(FLASH_ADDR);
+	flash_read_page(FLASH_ADDR+0x80,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.unlock_err = 1;
+			while(1);
+		}
+	}
+	check_status.unlock_check = 1;
+
+	flash_erase_otp_mid124585(FLASH_SECURITY_ADDR);
+	flash_read_otp_mid124585(FLASH_SECURITY_ADDR,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != 0xff){
+			err_status.otp_erase_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_erase_check = 1;
+
+	flash_write_otp_mid124585(FLASH_SECURITY_ADDR,FLASH_BUFF_LEN,(unsigned char *)Flash_Write_Buff);
+	flash_read_otp_mid124585(FLASH_SECURITY_ADDR,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_write_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_write_check = 1;
+
+#if FLASH_OTP_LOCK
+	status4 = flash_read_config();	//LB2/LB1 are in the Configure Register of P25D24U
+	flash_lock_otp_mid124585(FLASH_LOCK_OTP_0x001000_256B_MID124585);
+	status5 = flash_read_config();
+	flash_erase_otp_mid124585(FLASH_SECURITY_ADDR);
+	flash_read_otp_mid124585(FLASH_SECURITY_ADDR,FLASH_BUFF_LEN,(unsigned char *)Flash_Read_Buff);
+	for(i=0; i<FLASH_BUFF_LEN; i++){
+		if(Flash_Read_Buff[i] != Flash_Write_Buff[i]){
+			err_status.otp_lock_err = 1;
+			while(1);
+		}
+	}
+	check_status.otp_lock_check = 1;
+#endif
+}
 #endif
 
 void user_init(void)
@@ -1344,8 +1539,14 @@ void user_init(void)
 #elif (MCU_CORE_TC321X)
 	switch(g_flash_handler.mid)
 	{
+	case 0x1340c4:
+		flash_mid1340c4_test();
+		break;
 	case 0x136085:
 		flash_mid136085_test();
+		break;
+	case 0x1371cd:
+		flash_mid1371cd_test();
 		break;
 	case 0x146085:
 		flash_mid146085_test();
@@ -1424,6 +1625,9 @@ void user_init(void)
 		break;
 	case 0x1260b3:
 		flash_mid1260b3_test();
+		break;
+	case 0x124585:
+		flash_mid124585_test();
 		break;
 	case 0x1360b3:
 		flash_mid1360b3_test();

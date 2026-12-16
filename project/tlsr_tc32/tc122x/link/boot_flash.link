@@ -1,7 +1,7 @@
 /********************************************************************************************************
  * @file    boot_flash.link
  *
- * @brief   This is the link file for TC122X
+ * @brief   This is the link file for Telink MCU
  *
  * @author  Driver Group
  * @date    2025

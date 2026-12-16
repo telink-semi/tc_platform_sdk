@@ -29,7 +29,7 @@
 #define read_config(addr) (*(volatile unsigned char*)(0x840000 | (addr)))
 #define write_config(addr,v) 	(*(volatile unsigned char*)(0x840000 | (addr)) = (unsigned char)(v))
 
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
+#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
 _attribute_data_retention_ rf_fast_settle_t fs_cv_1m;
 _attribute_data_retention_ rf_fast_settle_t fs_cv_2m;
 /**
@@ -254,17 +254,27 @@ void user_init(void)
 	//SET PA PORT
 	bqb_pa_init();
 
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
-	fs_get_value();
-    rf_fast_settle_set_val(&fs_cv_1m);
-    if(-1 == rf_fast_settle_config()){
-        while(1);
-    }
-    rf_tx_fast_settle_en();
-    rf_rx_fast_settle_en();
-    rf_set_tx_settle_time(21);
-    rf_set_rx_settle_time(21);
+#if (RF_FAST_SETTLE)
+
+#if defined(MCU_CORE_TC321X)
+	rf_fast_settle_en();
+	rf_set_tx_settle_time(21);
+	rf_set_rx_settle_time(21);
 #endif
+
+#if defined(MCU_CORE_TC123X)
+	fs_get_value();
+	rf_fast_settle_set_val(&fs_cv_1m);
+	if(-1 == rf_fast_settle_config()){
+		while(1);
+	}
+	rf_tx_fast_settle_en();
+	rf_rx_fast_settle_en();
+	rf_set_tx_settle_time(21);
+	rf_set_rx_settle_time(21);
+#endif
+
+#endif /*RF_FAST_SETTLE*/
 }
 
 void main_loop(void)

@@ -103,7 +103,11 @@ void user_init(void)
 
 	pwm_set_clk(CLOCK_SYS_CLOCK_HZ, CLOCK_SYS_CLOCK_HZ);
 
-	gpio_set_func(PWM_PIN1, AS_PWM0);
+#if defined(MCU_CORE_TC123X)
+    gpio_set_func(PWM_PIN1, AS_PWM0);
+#else
+    gpio_set_func(PWM_PIN, AS_PWMx);
+#endif
 	pwm_set_mode(PWM0_ID, PWM_NORMAL_MODE);
 	pwm_set_cycle_and_duty(PWM0_ID, 1000 * CLOCK_SYS_CLOCK_1US, 400 * CLOCK_SYS_CLOCK_1US);
 
@@ -119,7 +123,8 @@ void user_init(void)
 #endif
 	irq_set_mask(FLD_IRQ_SW_PWM_EN);
 	irq_enable();
-
+    pwm_start(PWM_ID);
+    
 #if PWM_DEAD_ZONE_MODE
 	pwm_set_phase(PWM0_ID, 300 * CLOCK_SYS_CLOCK_1US);
 	pwm_set_phase(PWM1_ID, 800 * CLOCK_SYS_CLOCK_1US);

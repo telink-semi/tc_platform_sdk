@@ -1,6 +1,8 @@
 {
   "name": "B87_Driver_Demo",
   "language": "c",
+  "source_link_order": "legacy",
+  "target_output_layout": "legacy",
   "toolchain_path": "",
   "toolchainName": "TC32-GCC Toolchain",
   "targets": [
@@ -58,7 +60,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -130,7 +132,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AES_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -202,7 +204,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Audio_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -274,7 +276,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_EMI_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -346,7 +348,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -403,7 +405,6 @@
       ],
       "linker_script": "",
       "linker_options": [
-        " ${CMAKE_CURRENT_SOURCE_DIR}/vendor/DUT_Test/DUT/libfirmware_encrypt.a",
         "--gc-sections",
         "-T${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/boot.link"
       ],
@@ -412,6 +413,7 @@
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B87/drivers/lib"
       ],
       "linker_libraries": [
+        "\"${CMAKE_CURRENT_SOURCE_DIR}/vendor/DUT_Test/DUT/libfirmware_encrypt.a\"",
         "driver"
       ],
       "cpp_linker_script": "",
@@ -420,7 +422,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DUT_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -495,7 +497,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -567,7 +569,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   FLASH_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -639,7 +641,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -711,7 +713,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -783,7 +785,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -855,7 +857,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   LPC_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -927,7 +929,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   MDEC_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -999,7 +1001,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PKE_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1071,7 +1073,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1143,7 +1145,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1215,7 +1217,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1287,7 +1289,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_AOA_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1359,7 +1361,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1431,7 +1433,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   s7816_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1503,7 +1505,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1575,7 +1577,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Timer_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1647,7 +1649,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   TRNG_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1719,7 +1721,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1791,7 +1793,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB_Demo   B87_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B87/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

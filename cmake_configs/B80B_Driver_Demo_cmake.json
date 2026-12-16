@@ -1,6 +1,8 @@
 {
   "name": "B80B_Driver_Demo",
   "language": "c",
+  "source_link_order": "legacy",
+  "target_output_layout": "legacy",
   "toolchain_path": "",
   "toolchainName": "TC32-GCC Toolchain",
   "targets": [
@@ -59,7 +61,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ADC_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -132,7 +134,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   AES_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -205,7 +207,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   BQB_EMI_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -278,7 +280,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Debug_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -351,7 +353,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Display_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -412,7 +414,6 @@
       ],
       "linker_script": "",
       "linker_options": [
-        " ${CMAKE_CURRENT_SOURCE_DIR}/vendor/8278_DUT_Test/DUT/libfirmware_encrypt.a",
         "--gc-sections",
         "-T${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/boot.link"
       ],
@@ -421,6 +422,7 @@
         "${CMAKE_CURRENT_SOURCE_DIR}/chip/B80/drivers/lib"
       ],
       "linker_libraries": [
+        "\"${CMAKE_CURRENT_SOURCE_DIR}/vendor/8278_DUT_Test/DUT/libfirmware_encrypt.a\"",
         "driver_b80b"
       ],
       "cpp_linker_script": "",
@@ -429,7 +431,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   DUT_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -505,7 +507,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   EMI_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -578,7 +580,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   FLASH_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -651,7 +653,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   GPIO_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -724,7 +726,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   I2C_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -797,7 +799,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   IR_LEARN_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -870,7 +872,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Keyscan_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -942,7 +944,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   OTP_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1048,7 +1050,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PM_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1121,7 +1123,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   PWM_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1194,7 +1196,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   QDEC_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1267,7 +1269,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   RF_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1340,7 +1342,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   s7816_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1413,7 +1415,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   SPI_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1486,7 +1488,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   Timer_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1559,7 +1561,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   UART_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"
@@ -1632,7 +1634,7 @@
       "cpp_linker_libraries": [],
       "pre_build": [],
       "post_build": [
-        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   USB_Demo   B80B_Driver_Demo"
+        "${CMAKE_CURRENT_SOURCE_DIR}/project/tlsr_tc32/B80B/../../../tools/tl_check_fw_tool/tl_check_fw.sh   ${TARGET_NAME}   ${PROJECT_NAME}"
       ],
       "print_size": [
         "-t"

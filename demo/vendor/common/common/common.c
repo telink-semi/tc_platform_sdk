@@ -24,6 +24,7 @@
 #include "common.h"
 #include "driver.h"
 
+#if !FLASH_SDK_RAM_SAVE_EN
 /*
  * @note The flash protection size has been allocated by default, refer to the comment FLASH_PROTECT_MODIFY_CONFIG for details.
  */
@@ -80,7 +81,9 @@ flash_user_defined_list_t flash_init_list[] = {
     {0x1360C8, FLASH_LOCK_LOW_256K_MID1360C8},
 #elif (MCU_CORE_TC321X)
     // 512K
+    {0x1340c4, FLASH_LOCK_LOW_256K_MID1340C4},
     {0x136085, FLASH_LOCK_LOW_256K_MID136085},
+    {0x1371cd, FLASH_LOCK_LOW_256K_MID1371CD},
     //1M
     {0x146085, FLASH_LOCK_LOW_512K_MID146085},
     {0x1471cd, FLASH_LOCK_LOW_512K_MID1471cd},
@@ -106,6 +109,7 @@ flash_user_defined_list_t flash_init_list[] = {
     {0x114485, FLASH_LOCK_LOW_64K_MID114485},
     {0x1164c8, FLASH_LOCK_LOW_64K_MID1164C8},
     //256K
+    {0x124585, FLASH_LOCK_LOW_128K_MID124585},
     {0x1260b3, FLASH_LOCK_LOW_128K_MID1260B3},
     //512K
     {0x1360b3, FLASH_LOCK_LOW_256K_MID1360B3},
@@ -148,6 +152,8 @@ void flash_init(unsigned char flash_protect_en)
         }
     }
 }
+#endif
+
 
 void platform_init(unsigned char flash_protect_en)
 {
@@ -185,7 +191,7 @@ void platform_init(unsigned char flash_protect_en)
     wd_32k_stop();
 #endif
 
-#if (defined(MCU_CORE_TC321X) || defined(MCU_CORE_TC123X))
+#if (defined(MCU_CORE_TC321X) || defined(MCU_CORE_TC123X) || defined(MCU_CORE_B85) || defined(MCU_CORE_B87))
     pm_update_status_info(1);
 #endif
 
@@ -242,17 +248,19 @@ void platform_init(unsigned char flash_protect_en)
 #if (defined(DUT_TEST) || defined(MCU_CORE_TC1211))
 
 #elif defined(MCU_CORE_TC122X)
-#if(FLASH_BIN_ON == 1)
+#if(FLASH_BIN_ON == 1) && (!FLASH_SDK_RAM_SAVE_EN)
     flash_init(flash_protect_en);
 #endif
 
 #else
 #if((defined(MCU_CORE_B80)||defined(MCU_CORE_B80B))&&(!SRAM_OTP_FLASH_HANDLE))
     extern unsigned char    otp_program_flag;
-    if(!otp_program_flag)
+    /* If the flash has been powered down in the startup file (ALL_SRAM_CODE=1), skip flash_init. */
+    if(!otp_program_flag && !(analog_read(0x05) & BIT(5)))
 #endif
     {
       flash_init(flash_protect_en);
     }
 #endif
 }
+
