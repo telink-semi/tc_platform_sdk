@@ -31,8 +31,8 @@
     | Sample Mode  | Divider |                         Detection Range                         |
     +--------------+---------+-----------------------------------------------------------------+
     |   GPIO_MODE  |   off   |                           0 ~ 1.2V                              |
-    |              |   1/2   | PB0-4: 0 ~ 2.4V  PB5-6,PD0-1: 0 ~ (vbat*60%)V (but NOT > 2.4v)  |
-    |              |   1/4   | PB0-4: 0 ~ 3.6V  PB5-6,PD0-1: 0 ~ (vbat*60%)V (but NOT > 3.6v)  |
+    |              |   1/2   | PB0-4,PD0-1: 0 ~ 2.4V  PB5-6: 0 ~ (vbat*60%)V (but NOT > 2.4v)  |
+    |              |   1/4   | PB0-4,PD0-1: 0 ~ 3.6V  PB5-6: 0 ~ (vbat*60%)V (but NOT > 3.6v)  |
     +--------------+---------+-----------------------------------------------------------------+
     |   VBAT_MODE  |   1/2   |                           2.0 ~ 2.4V                            |
     |              |   1/4   |                           2.0 ~ 3.6V                            |
@@ -97,27 +97,28 @@ typedef enum{
  */
 typedef enum{
     /**
-	 * Note:The maximum sampling voltage range of PB0-4 is 0 ~ 3.3V.
+	 * Note:The maximum sampling voltage range of PB0-4 and PD0-1 is 0 ~ 3.3V.
 	 */
     SD_ADC_GPIO_PB0P = GPIO_PB0 | (0x0<<12),
     SD_ADC_GPIO_PB1P = GPIO_PB1 | (0x1<<12),
     SD_ADC_GPIO_PB2P = GPIO_PB2 | (0x2<<12),
     SD_ADC_GPIO_PB3P = GPIO_PB3 | (0x3<<12),
     SD_ADC_GPIO_PB4P = GPIO_PB4 | (0x4<<12),
-
-    /**
-	 * @attention:
-	 * -# The maximum sampling voltage range of PB5-6 and PD0-1 is 0 ~ (vbat*60%).
-	 *    e.g., if vbat is supplied with 3.3V, then the sampling range is 0 ~ 1.98V).
-	 * -# If external voltage division is required, we recommend using PB5-6 and PD0-1,
-	 *    which can prevent the influence of internal resistance and provide more accurate sampling voltage.  
-	 */
-    SD_ADC_GPIO_PB5P = GPIO_PB5 | (0x5<<12),
-    SD_ADC_GPIO_PB6P = GPIO_PB6 | (0x6<<12),
     SD_ADC_GPIO_PB7P = GPIO_PB7 | (0x7<<12),
     SD_ADC_GPIO_PD0P = GPIO_PD0 | (0x8<<12),
     SD_ADC_GPIO_PD1P = GPIO_PD1 | (0x9<<12),
     SD_ADC_TEMP_SENSOR_P = 0 | (0xb<<12),
+
+    /**
+	 * @attention:
+	 * -# The maximum sampling voltage range of PB5-6 is 0 ~ (vbat*60%).
+	 *    e.g., if vbat is supplied with 3.3V, then the sampling range is 0 ~ 1.98V).
+	 * -# If external voltage division is required, we recommend using PB5-6,
+	 *    which can prevent the influence of internal resistance and provide more accurate sampling voltage.  
+	 */
+    SD_ADC_GPIO_PB5P = GPIO_PB5 | (0x5<<12),
+    SD_ADC_GPIO_PB6P = GPIO_PB6 | (0x6<<12),
+
 }sd_adc_p_input_pin_def_e;
 
 /**

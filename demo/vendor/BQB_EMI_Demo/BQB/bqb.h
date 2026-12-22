@@ -213,14 +213,6 @@ typedef enum {
 	END_STATE
 }Test_Status_t;
 
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC321X)||defined(MCU_CORE_TC123X))
-extern _attribute_data_retention_ rf_fast_settle_t *g_fast_settle_cal_val_ptr;
-extern _attribute_data_retention_ rf_fast_settle_t fs_cv_1m;
-extern _attribute_data_retention_ rf_fast_settle_t fs_cv_2m;
-
-void rf_fast_settle_get_val(rf_tx_fast_settle_time_e tx_settle_us, rf_rx_fast_settle_time_e rx_settle_us, rf_fast_settle_t *fs_cv);
-#endif
-
 /**
  * @brief   This function serves to initialize  BQB
  * @param   none.

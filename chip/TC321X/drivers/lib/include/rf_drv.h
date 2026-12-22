@@ -1449,6 +1449,16 @@ static inline unsigned char rf_get_pipe_pid(unsigned char pipe_id)
 }
 
 /**
+ * @brief    This function is used to fix the RX Gain value.
+ * @param[in]    value - The gain level to be fixed, with a value range of 0 to 5.
+ * @return       NULL
+ */
+static _always_inline void rf_set_rx_fix_gain(unsigned char value)
+{
+    write_reg8(0x1240, (read_reg8(0x1240) & 0xe1) | ((value & 0x7) << 2) | 0x2);
+}
+
+/**
  *  @brief      This function serve to disable the timing sequence adjusted.
  *  @param[in]  none
  *  @return     none

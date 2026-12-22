@@ -1,3 +1,124 @@
+## V3.7.0 (PR)
+
+### Version
+* SDK Version: tc_platform_sdk V3.7.0
+* Chip Version
+  - TLSR8208/TLSR8373(B80)
+  - TLSR8208 Version B(B80B)
+  - TLSR825x/TLSR8359(B85)
+  - TLSR827x/TLSR8355(B87)
+  - TC321x(B0/A1/A0)
+  - TC122x(A1/A2/A3/A4)
+  - TC123x(A1/A0)
+* Hardware EVK Version
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321x: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_2
+
+* Toolchain Version
+  - B80, B80B, B85, B87, TC321x(B0/A1/A0), TC122x(A1/A2/A3/A4), TC123x(A1/A0): TC32 ELF GCC4.3
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* **DUT_Demo**
+  * (B85/B87/B80/B80B/TC321x): Updated compiler flags to resolve runtime anomaly. (merge_requests/@1129)
+    * Detailed description: The DUT_Demo build configurations were missing required definitions such as DUT_TEST; B80 and TC321x also lacked corresponding assembler options (ALL_SRAM_CODE, etc.). DUT_Demo is a RAM-based mass-production test program, and the previous configurations could cause it to behave abnormally on target hardware.
+    * Fixing effect: DUT_Demo built with the updated compiler and assembler options executes correctly and stably in mass-production environments.
+    * Update recommendation: Customers using DUT_Demo must update to this version.
+
+### BREAKING CHANGES
+* **flash**
+  * (B80/B85/B87/TC321x/TC123x): The return type of flash_lock_otp_midXXXX() and flash_lock_midXXXX() has been changed from void to unsigned char. (merge_requests/@1125)
+    * Detailed description: The return type of flash_lock_otp_midXXXX() and flash_lock_midXXXX() changed from void to unsigned char (1: success, 0: error, 2: parameter error).
+    * Fixing effect: Callers can obtain the execution result directly from the return value; callers must adapt to the new return type, otherwise compilation warnings may occur or return-value checks may fail.
+    * Update recommendation: Customers using these flash interfaces must update to this version and adapt their calling code.
+* **rf**
+  * (TC123x): The fast settle interface has breaking changes. (merge_requests/@1111)
+    * Detailed description: rf_fast_settle_config() return type changed from signed char to void; legacy interfaces rf_tx_fast_settle_en()/rf_tx_fast_settle_dis()/rf_rx_fast_settle_en()/rf_rx_fast_settle_dis(), rf_tx_fast_settle_update_cal_val()/rf_rx_fast_settle_update_cal_val(), rf_tx_fast_settle_get_cal_val()/rf_rx_fast_settle_get_cal_val(), and rf_fast_settle_set_val() have been removed; rf_fast_settle_t fields changed to rccal_cal_1m/rccal_cal_2m/fcal, and rf_set_rccal_cal_val() now takes a pointer.
+    * Fixing effect: The fast settle interface is unified and simplified, and consecutive register configuration operations are merged to reduce configuration time; callers must adapt to the new interfaces.
+    * Update recommendation: Customers using TC123x fast settle interfaces must update to this version and adapt their code.
+
+### Features
+* **flash**
+  * (TC123x) Added Flash driver support for multiple devices on the TC123x platform. (merge_requests/@1100)
+* **pm**
+  * (B85/B87) Added the pm_set_soft_reboot_status_en() interface, which is used to enable the recording of software reboot reasons. Once enabled, pm_update_status_info() reports MCU_SW_REBOOT_BACK and pm_get_sw_reboot_event() returns the software reboot reason. Note that if you want to use this feature, the pm_set_soft_reboot_status_en interface must be called before PLATFORM_INIT. (merge_requests/@1121)
+* **rf**
+  * (TC123x) Added EMI_Demo support. (merge_requests/@1111)
+  * (B80/B80B/B85/B87/TC122x/TC123x/TC321x) Added BQB_Demo support. (merge_requests/@1111)
+
+### Known Issues
+* N/A
+
+### 版本
+* SDK 版本: tc_platform_sdk V3.7.0
+* 芯片版本
+  - TLSR8208/TLSR8373(B80)
+  - TLSR8208 Version B(B80B)
+  - TLSR825x/TLSR8359(B85)
+  - TLSR827x/TLSR8355(B87)
+  - TC321x(B0/A1/A0)
+  - TC122x(A1/A2/A3/A4)
+  - TC123x(A1/A0)
+* 硬件评估板版本
+  - B80:    C1T261A30_V1_1
+  - B80B:   C1T321A30_V1_0
+  - B85:    C1T139A30_V1_2
+  - B87:    C1T197A30_V1_1
+  - TC321x: C1T357A20_V2_1
+  - TC122x: C1T389A20_V1_0
+  - TC123x: C1T414A20_V1_2
+  
+* 工具链版本
+  - B80, B80B, B85, B87, TC321x(B0/A1/A0), TC122x(A1/A2/A3/A4), TC123x(A1/A0): TC32 ELF GCC4.3 
+
+* IDE
+  - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
+  - [Telink VS Code Extension](https://marketplace.visualstudio.com/items?itemName=Telink.tlk)
+
+<hr style="border-bottom:2.5px solid rgb(146, 240, 161)">
+
+### Bug Fixes
+* **DUT_Demo**
+  * (B85/B87/B80/B80B/TC321x)：修改编译选项以解决量产程序运行异常。(merge_requests/@1129)
+    * 详细描述：DUT_Demo 工程缺少 DUT_TEST 等必要宏定义，B80、TC321x 同时缺少对应的汇编编译选项（ALL_SRAM_CODE 等）；DUT_Demo 为量产用 RAM 运行程序，原有配置可能导致程序在目标硬件上运行异常。
+    * 修复效果：更新编译/汇编选项后，DUT_Demo 在量产环境中可正确、稳定执行。
+    * 更新建议：使用 DUT_Demo 的客户必须更新到本版本。
+
+### BREAKING CHANGES
+* **flash**
+  * (B80/B85/B87/TC321x/TC123x)：flash_lock_otp_midXXXX()、flash_lock_midXXXX() 接口返回值类型由 void 更改为 unsigned char。(merge_requests/@1125)
+    * 详细描述：flash_lock_otp_midXXXX()、flash_lock_midXXXX() 接口返回值类型由 void 更改为 unsigned char，其中 1 表示成功，0 表示失败，2 表示参数错误。
+    * 修复效果：调用方可通过返回值判断接口执行结果；调用方需适配新的返回值类型，否则可能产生编译告警或返回值判断失效。
+    * 更新建议：使用上述 flash 接口的客户必须更新到本版本，并适配调用代码。
+* **rf**
+  * (TC123x)：fast settle 接口存在破坏性变更。(merge_requests/@1111)
+    * 详细描述：rf_fast_settle_config() 返回值类型由 signed char 更改为 void；不再提供旧接口 rf_tx_fast_settle_en()/rf_tx_fast_settle_dis()/rf_rx_fast_settle_en()/rf_rx_fast_settle_dis()、rf_tx_fast_settle_update_cal_val()/rf_rx_fast_settle_update_cal_val()、rf_tx_fast_settle_get_cal_val()/rf_rx_fast_settle_get_cal_val()、rf_fast_settle_set_val()；rf_fast_settle_t 结构体字段改为 rccal_cal_1m/rccal_cal_2m/fcal，rf_set_rccal_cal_val() 改为传入指针。
+    * 修复效果：fast settle 接口统一并简化，合并连续寄存器配置操作以降低配置耗时；调用方需适配新的接口。
+    * 更新建议：使用 TC123x fast settle 接口的客户必须更新到本版本，并适配调用代码。
+
+### 新增功能
+* **flash**
+  * (TC123x) 新增多款 TC123x 平台 Flash 驱动适配。(merge_requests/@1100)
+* **pm**
+  * (B85/B87) 新增 pm_set_soft_reboot_status_en() 接口，用于使能软件复位原因记录，使能后可由 pm_update_status_info() 上报 MCU_SW_REBOOT_BACK，并由 pm_get_sw_reboot_event() 查询软件复位原因；注意若希望使用此功能，必须在 PLATFORM_INIT 之前调用接口 pm_set_soft_reboot_status_en()。(merge_requests/@1121)
+* **rf**
+  * (TC123x) 添加 EMI_Demo 支持。(merge_requests/@1111)
+  * (B80/B80B/B85/B87/TC122x/TC123x/TC321x) 添加 BQB_Demo 支持。(merge_requests/@1111)
+
+### 已知问题
+* N/A
+---
+
 ## V3.6.1
 
 ### Version
@@ -20,7 +141,7 @@
   - TC123x: C1T414A20_V1_1
 
 * Toolchain Version
-  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2/A3), TC123X(A0): TC32 ELF GCC4.3
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2), TC123X(A0): TC32 ELF GCC4.3
 
 * IDE
   - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
@@ -31,14 +152,14 @@
 ### Bug Fixes
 * N/A
 ### BREAKING CHANGES
-* **common**
-  * (TC321X) Adjustment to the default branch of the chip version compatibility check: when no known version is matched, the default path is changed from the legacy configuration to the latest known version configuration, allowing subsequent new chip versions to automatically inherit this default path.(merge_requests/@1123)
-* **efuse**
-   * (TC122X): The efuse_read interface is not supported.
+* N/A
 ### Features
 * N/A
 ### Refactoring
-* N/A
+* **rf**
+  * (TC321X) Considering that multiple versions of the TC321X chip are used in parallel, to ensure optimal compatibility across all versions, SDK v3.6.0 cannot be used if the RF function is enabled..(merge_requests/@1123)
+* **efuse**
+   * (TC122X): The efuse_read interface is not supported.
 ### Features
 * **pm**
   * (B85/B87) Added the pm_set_soft_reboot_status_en() interface, which is used to enable the recording of software reboot reasons. Once enabled, pm_update_status_info() can query it. Note that if you want to use this feature, the pm_set_soft_reboot_status_en interface must be called before PLATFORM_INIT. (merge_requests/@1121)
@@ -69,7 +190,7 @@
   - TC123x: C1T414A20_V1_1
   
 * 工具链版本
-  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2/A3), TC123X(A0): TC32 ELF GCC4.3 
+  - B80, B80B, B85, B87, TC321X(B0/A1/A0), TC122X(A1/A2), TC123X(A0): TC32 ELF GCC4.3 
 
 * IDE
   - [Telink IoT Studio](https://www.telink-semi.com/development-tools)
@@ -80,20 +201,24 @@
 ### Bug Fixes
 * N/A
 ### BREAKING CHANGES
-* **common**
-  * (TC321X): 芯片版本兼容判断默认分支调整,未命中已知版本时，默认路径由旧版本配置改为最新已知版本配置，后续新增芯片版本自动继承该默认路径。
-* **efuse**
-  * (TC122X): 不开放 efuse_read接口。
+* N/A
 ### Features
 * N/A
 ### Refactoring
-* N/A
+* **rf**
+  * (TC321X) 考虑到 TC321X 芯片存在多个版本并行使用，为确保对 TC321X 各版本芯片实现最优兼容性，如果使用rf则不能使用SDK 3.6.0 版本。(merge_requests/@1123)
+* **efuse**
+  * (TC122X): 不开放 efuse_read接口。
 ### Features
 * **pm**
   * (B85/B87) 新增 pm_set_soft_reboot_status_en() 接口，用于使能软件复位原因记录，使能后可由 pm_update_status_info() 查询；注意若希望使用此功能，使能接口pm_set_soft_reboot_status_en务必需在 PLATFORM_INIT 前调用(merge_requests/@1121)
 ### Refactoring
 * **pwm**
   * (TC123X): 对 PWM Demo 做 TC123X 兼容性处理，按芯片宏区分 PWM 引脚复用配置，并调整示例补充 `pwm_start()` 启动输出。
+* **flash**
+  * (TC321X) 为 GT25Q40D flash 补充 Flash_Demo 测试用例及 flash 保护列表配置。(merge_requests/@1099)
+  * (TC321X) 为 TH25D40UC flash 补充 Flash_Demo 测试用例及 flash 保护列表配置。(merge_requests/@1107)
+  * (TC123X) 为 P25D24U flash 补充 Flash_Demo 测试用例及 flash 保护列表配置。(merge_requests/@1109)
 ### Performance Improvements
 * N/A
 ---
@@ -101,7 +226,7 @@
 ## V3.6.0
 
 ### Version
-* SDK Version: tc_platform_sdk V3.6.0(**Future chip versions are not supported. Do not use this version**)
+* SDK Version: tc_platform_sdk V3.6.0(**For the TC321X chip, the current version cannot be used if the RF function is enabled**)
 * Chip Version
   - B80:  TLSR8208/TLSR8373
   - B80B: TLSR8208 Version B
@@ -138,6 +263,8 @@
   * (TC321X) The fast settle interfaces have been reworked: the return type of rf_fast_settle_config() is changed from signed char to void; the rf_fast_settle_t struct is simplified (cal_tbl/dcoc_cal removed, tx_fcal/rx_fcal merged into fcal); the legacy interfaces rf_tx_fast_settle_en/rf_tx_fast_settle_dis/rf_rx_fast_settle_en/rf_rx_fast_settle_dis/rf_fast_settle_set_val/rf_tx_fast_settle_get_cal_val/rf_rx_fast_settle_get_cal_valrf_fast_settle_config/rf_fcal_debug/rf_get_rccal_cal_val/rf_set_rccal_cal_val/rf_fast_settle_set_chn_cal_val are no longer available.(merge_requests/@1069)(merge_requests/@1094)
 
 ### Features
+* **gpio**
+  * (TC123X) Add A1 chip version and enable PA1 to be used as a general-purpose I/O.(merge_requests/@1117)
 * **rf**
   * (TC321X) Add a new fast settle scheme with simplified interfaces rf_fast_settle_en/rf_fast_settle_dis/rf_fast_settle_get_cal_val.(merge_requests/@1069)
   * (TC321X) Update the preamble length configuration in BLE mode (1M: 6->2, 2M: 6->3).(merge_requests/@1069)
@@ -156,6 +283,8 @@
   * (TC321X) A new GT25Q40D flash driver has been added .(merge_requests/@1099)
   * (TC321X) A new TH25D40UC flash driver has been added .(merge_requests/@1107)
   * (TC123X) A new P25D24U flash driver has been added.(merge_requests/@1109)
+* **pm**
+  * (TC123X) Add QDEC suspend wakeup feature in PM demo. (merge_requests/@1116)
 
 ### Refactoring
 * **flash**
@@ -169,7 +298,7 @@
   * (B80/B85/B87/B89/TC321X/TC122X/TC123X) Add `_attribute_no_inline_` to `gpio_analog_resistance_init` to prevent it from being inlined into `gpio_init` in `.ram_code`, and use `reg_gpio_pe_setting1/setting2` for the PE group configuration, to reduce `.ram_code` usage. (merge_requests/@1085)
 
 ### 版本
-* SDK 版本: tc_platform_sdk V3.6.0(**未做未来芯片版本兼容，请勿使用该版本**)
+* SDK 版本: tc_platform_sdk V3.6.0(**TC321X 若启用 RF 功能，不可以使用当前版本**)
 * 芯片版本
   - B80:  TLSR8208/TLSR8373
   - B80B: TLSR8208 Version B
@@ -206,6 +335,8 @@
   * (TC321X) fast settle相关接口重构：rf_fast_settle_config()返回值由signed char改为void；rf_fast_settle_t结构体精简（移除cal_tbl/dcoc_cal，tx_fcal/rx_fcal合并为fcal）；不再提供旧接口rf_tx_fast_settle_en/rf_tx_fast_settle_dis/rf_rx_fast_settle_en/rf_rx_fast_settle_dis/rf_fast_settle_set_val/rf_tx_fast_settle_get_cal_val/rf_rx_fast_settle_get_cal_val/rf_fast_settle_config/rf_fcal_debug/rf_get_rccal_cal_val/rf_set_rccal_cal_val/rf_fast_settle_set_chn_cal_val。(merge_requests/@1069)(merge_requests/@1094)
 
 ### Features
+* **gpio**
+  * (TC123X) 新增A1芯片版本和开放PA1作为普通IO使用.(merge_requests/@1117)
 * **rf**
   * (TC321X) 新增新版fast settle方案及简化接口rf_fast_settle_en/rf_fast_settle_dis/rf_fast_settle_get_cal_val。(merge_requests/@1069)
   * (TC321X) 更新BLE模式下preamble长度(1M:6->2,2M:6->3)配置。(merge_requests/@1069)
@@ -224,7 +355,8 @@
   * (TC321X) 新增GT25Q40D驱动。(merge_requests/@1099)
   * (TC321X) 新增TH25D40UC驱动。(merge_requests/@1107)
   * (TC123X) 新增P25D24U驱动。(merge_requests/@1109)
-
+* **pm**
+  * (TC123X) PM demo 新增QDEC suspend唤醒功能。(merge_requests/@1116)
 ### Refactoring
 * **flash**
   * (B80/B80B/B85/B87/TC321X/TC122X/TC123X)：在flash驱动接口上补充擦写寿命说明。数据区擦写接口（flash_erase_sector/flash_page_program）注明flash数据区擦写寿命为10万次、读操作不影响寿命，并建议频繁更新数据的应用采用磨损均衡策略；状态寄存器接口（flash_write_status，以及drivers/flash目录下的flash_write_status_mid*/flash_lock_mid*/flash_unlock_mid*系列）注明状态寄存器擦写寿命同为10万次，超限可能导致状态寄存器数据存储错误。同时在flash.h文件头部增加文件级寿命说明。(merge_requests/@1112)

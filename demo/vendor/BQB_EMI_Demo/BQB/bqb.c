@@ -215,9 +215,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 					rf_set_ble_1M_NO_PN_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
-					rf_fast_settle_set_val(&fs_cv_1m);
-#endif
+
 					rf_set_preamble_len(BQB_PREAMBLE_LEN+0x40); //add by junwei
 				}
 				else if(ctrl== 1)
@@ -240,9 +238,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 						rf_set_ble_1M_NO_PN_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
-					rf_fast_settle_set_val(&fs_cv_1m);
-#endif
+
 						rsp = 0;
 					}
 					else if(para==2)//BLE 2M
@@ -252,9 +248,7 @@ void bqb_serviceloop (void)
 #elif(MCU_CORE_B89 || MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_TC321X || MCU_CORE_TC122X || MCU_CORE_TC123X)
 						rf_set_ble_2M_mode();
 #endif
-#if (RF_FAST_SETTLE)&&(defined(MCU_CORE_TC123X))
-					rf_fast_settle_set_val(&fs_cv_2m);
-#endif
+
 						rsp = 0;
 					}
 					else if(para==3)//s=8
@@ -520,6 +514,15 @@ void  bqbtest_init(void)
 	rf_mode_init();
 	rf_set_ble_1M_NO_PN_mode();
 #endif
+
+   #if defined(MCU_CORE_TC123X)
+    rf_fast_settle_en();
+    rf_set_tx_settle_time(21);
+    rf_set_rx_settle_time(21);
+
+    rf_set_channel(freq, 0);
+    #endif
+
 	rf_set_preamble_len(BQB_PREAMBLE_LEN);
 	rf_access_code_comm(ACCESS_CODE);
 	uart_tx_index=0;

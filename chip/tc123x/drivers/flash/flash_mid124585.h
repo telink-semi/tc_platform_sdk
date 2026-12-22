@@ -237,7 +237,7 @@ void flash_erase_otp_mid124585(mid124585_otp_block_e addr);
 /**
  * @brief 		This function serves to provide the write protect control to the Security Registers.
  * @param[in]   data	- mid124585_lock_otp_e.
- * @return 		none.
+ * @return 		1: success, 0: error, 2: parameter error.
  * @note		once they are set to 1, the Security Registers will become read-only permanently,
  * 				you can't write or erase the area anymore.
  *				P25D24U: the LB2/LB1 bits are located in the Configure Register (not in the Status Register).
@@ -252,13 +252,13 @@ void flash_erase_otp_mid124585(mid124585_otp_block_e addr);
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
  */
-void flash_lock_otp_mid124585(mid124585_lock_otp_e data);
+unsigned char flash_lock_otp_mid124585(mid124585_lock_otp_e data);
 
 /**
  * @brief 		This function write the configure of flash.
  * @param[in]  	data	- the value of configure.
  * @param[in]  	bit		- mid124585_write_config_bit_e.
- * @return 		none.
+ * @return 		1: success, 0: error, 2: parameter error.
  * @note        Attention: Before calling the FLASH function, please check the power supply voltage of the chip.
  *              Only if the detected voltage is greater than the safe voltage value, the FLASH function can be called.
  *              Taking into account the factors such as power supply fluctuations, the safe voltage value needs to be greater
@@ -269,5 +269,5 @@ void flash_lock_otp_mid124585(mid124585_lock_otp_e data);
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
  */
-void flash_write_config_mid124585(unsigned char data, mid124585_write_config_bit_e bit);
+unsigned char flash_write_config_mid124585(unsigned char data, mid124585_write_config_bit_e bit);
 #endif

@@ -495,6 +495,13 @@ enum{
 	FLD_QDEC_COUNT0_RELOAD   = BIT(0),
 };
 
+#define reg_rf_preamble_trail        REG_ADDR8(0x402)
+enum
+{
+    FLD_RF_PREAMBLE_LEN = BIT_RNG(0, 4),
+    FLD_RF_TRAILER_LEN  = BIT_RNG(5, 7),
+};
+
 #define reg_rf_acc_len			REG_ADDR8(0x405)
 enum{
 	FLD_RF_ACC_LEN	    = 		BIT_RNG(0,2),
@@ -504,6 +511,11 @@ enum{
 	FLD_RF_LR_ACC_TRIG	=   	BIT(7),
 };
 
+#define reg_rf_pkt_dec_err        REG_ADDR8(0x44f)
+enum
+{
+    FLD_RF_PKT_DEC_ERR = BIT_RNG(0, 3),
+};
 
 #define reg_rf_timestamp		REG_ADDR32(0x450)
 

@@ -28,6 +28,10 @@
 #include "analog.h"
 #include "register.h"
 
+/* Note: The A0 chip version does not support QDEC in suspend mode and does not
+ * support QDEC wakeup. The A1 and later chip versions support both.
+ */
+
 /**
  * qedc input channel type of A
  */

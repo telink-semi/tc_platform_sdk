@@ -222,7 +222,7 @@ void flash_erase_otp_mid136085(mid136085_otp_block_e addr)
 /**
  * @brief 		This function serves to provide the write protect control to the Security Registers.
  * @param[in]   data	- the lock area of the Security Registers.
- * @return 		none.
+ * @return 		1: success, 0: error, 2: parameter error.
  * @note		once they are set to 1, the Security Registers will become read-only permanently,
  * 				you can't write or erase the area anymore.
  *
@@ -236,9 +236,9 @@ void flash_erase_otp_mid136085(mid136085_otp_block_e addr)
  *              there may be a risk of error in the operation of the flash (especially for the write and erase operations.
  *              If an abnormality occurs, the firmware and user data may be rewritten, resulting in the final Product failure)
  */
-void flash_lock_otp_mid136085(mid136085_lock_otp_e data)
+unsigned char flash_lock_otp_mid136085(mid136085_lock_otp_e data)
 {
-	flash_write_status_mid136085(data, FLASH_WRITE_STATUS_OTP_MID136085);
+	return flash_write_status_mid136085(data, FLASH_WRITE_STATUS_OTP_MID136085);
 }
 
 /**

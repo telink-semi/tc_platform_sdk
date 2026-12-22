@@ -243,6 +243,15 @@ static _always_inline void pm_set_wakeup_src(SleepWakeupSrc_TypeDef wakeup_src)
 }
 
 /**
+ * @brief       This function serves to enable core wakeup.
+ * @return      none.
+ */
+static inline void pm_set_core_wakeup_mask(soc_core_wakeup_mask_e core_wakeup_mask)
+{
+    reg_wakeup_en |= core_wakeup_mask;
+}
+
+/**
  * @brief       This function configures a GPIO pin as the wake up pin.
  * @param[in]   pin - the pins can be set to all GPIO except PC2, PC3, PC4, PC5 (used as mspi).
  * @param[in]   pol - the wake up polarity of the pad pin(0: low-level wake up, 1: high-level wake up).
