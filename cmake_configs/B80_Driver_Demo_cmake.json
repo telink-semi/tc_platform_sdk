@@ -388,6 +388,9 @@
       "asm_compile_options": [
         "-DMCU_STARTUP_FLASH",
         "-DMCU_CORE_B80=1",
+        "-DDUT_TEST",
+        "-DALL_SRAM_CODE=1",
+        "-DSRAM_OTP_FLASH_HANDLE=1",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/chip/B80/drivers",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common"
       ],
@@ -403,6 +406,7 @@
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-DMCU_CORE_B80=1",
         "-DSRAM_OTP_FLASH_HANDLE=1",
+        "-DDUT_TEST",
         "-std=gnu99",
         "-fshort-wchar",
         "-fms-extensions",

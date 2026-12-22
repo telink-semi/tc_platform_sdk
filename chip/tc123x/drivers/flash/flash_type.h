@@ -32,9 +32,12 @@
 #include "flash_mid114485.h"    // P25D09U  (untest)
 #include "flash_mid1164c8.h"    // GD25WD10EGIG (untest)
 #include "flash_mid0114325e.h"	// ZB25WD80C(ZG25WD80C)
+#include "flash_mid011260b3.h"	// UC25WQ20IBG
 #include "flash_mid1260b3.h"	// UC25WD20 (untest)
 #include "flash_mid1360b3.h"	// UC25WD40IB (untest)
 #include "flash_mid124585.h"	// P25D24U (untest)
+#include "flash_mid1371cd.h"	// TH25D40UC
+#include "flash_mid1271cd.h"	// TH25D20UB
 /**
  * @brief		This function reads the status of flash.
  * @param[in] 	cmd	- the cmd of read status.

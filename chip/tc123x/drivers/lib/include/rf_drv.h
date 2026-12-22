@@ -233,6 +233,11 @@ typedef enum {
 #define    RF_TPLL_PACKET_TIMESTAMP_GET(p)          (p[p[0]-4] | (p[p[0]-3]<<8) | (p[p[0]-2]<<16) | (p[p[0]-1]<<24))
 #define    RF_SB_PACKET_TIMESTAMP_GET(p)           (p[p[0]-4] | (p[p[0]-3]<<8) | (p[p[0]-2]<<16) | (p[p[0]-1]<<24))
 
+/**
+ *  @brief This define serve to calculate the DMA length of packet.
+ */
+#define rf_tx_packet_dma_len(rf_data_len) rf_data_len
+
 /**********************************************************************************************************************
  *                                       RF global data type                                                          *
  *********************************************************************************************************************/
@@ -313,9 +318,9 @@ typedef struct
     unsigned short cal_tbl[81];
     rf_ldo_trim_t  ldo_trim;
     rf_dcoc_cal_t  dcoc_cal;
-    rf_rccal_cal_t rccal_cal;
-    unsigned char  tx_fcal[81];
-    unsigned char  rx_fcal[81];
+    rf_rccal_cal_t rccal_cal_1m;
+    rf_rccal_cal_t rccal_cal_2m;
+    unsigned char  fcal[81];
 } rf_fast_settle_t;
 
 /*******************************            General APIs            **************************/
@@ -1232,45 +1237,6 @@ void rf_ldot_ldo_rxtxlf_bypass_dis(void);
  */
  void rf_tx_fast_settle_init(rf_tx_fast_settle_time_e tx_settle_us);
 
- /**
-  *	@brief	  	this function serve to enable the tx timing sequence adjusted.
-  *	@param[in]	none
-  *	@return	 	none
- */
- static inline void rf_tx_fast_settle_en(void)
- {
- 	write_reg8(0x1229,read_reg8(0x1229)|0x02);
- }
-
- /**
-  *	@brief	  	this function serve to disable the tx timing sequence adjusted.
-  *	@param[in]	none
-  *	@return	 	none
- */
- static inline void rf_tx_fast_settle_dis(void)
- {
- 	write_reg8(0x1229,read_reg8(0x1229)&0xfd);
- }
-
- /**
-  *	@brief	  	this function serve to enable the rx timing sequence adjusted.
-  *	@param[in]	none
-  *	@return	 	none
- */
- static inline void rf_rx_fast_settle_en(void)
- {
- 	write_reg8(0x1229,read_reg8(0x1229)|0x01);
- }
-
- /**
-  *	@brief	  	this function serve to disable the rx timing sequence adjusted.
-  *	@param[in]	none
-  *	@return	 	none
- */
- static inline void rf_rx_fast_settle_dis(void)
- {
- 	write_reg8(0x1229,read_reg8(0x1229)&0xfe);
- }
 #endif
 
 
@@ -1421,40 +1387,35 @@ static inline unsigned char rf_get_pipe_pid(unsigned char pipe_id)
 
 /**
  * @brief      This function serve to adjust tx/rx settle timing sequence.
- * @return       0                   -  Correct configuration.
- *              -1                   -  Incorrect configuration.
- *  @note       TX_SETTLE_TIME_21US and RX_SETTLE_TIME_21US must be set together otherwise will return -1.
+ * @param[in]  none
+ * @return     none
+ * @note       Only the 21us TX/RX settle time combination is supported.
  */
-signed char rf_fast_settle_config(void);
-
-
-/**
- *  @brief      This function serve to enable the tx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_tx_fast_settle_en(void);
+void rf_fast_settle_config(void);
 
 /**
- *  @brief      This function serve to disable the tx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_tx_fast_settle_dis(void);
+ * @brief      This function is used to collect the fast settle calibration values
+ *             for all channels of both 1M and 2M modes.
+ * @param[in]  none
+ * @return     none
+ * @note       Called by rf_mode_init() when no valid calibration data is present.
+ */
+void rf_fast_settle_get_cal_val(void);
 
 /**
- *  @brief      This function serve to enable the rx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_rx_fast_settle_en(void);
+ * @brief      This function serve to enable the fast settle sequence.
+ * @param[in]  none
+ * @return     none
+ * @note       Calibration data must have been collected by rf_mode_init() first.
+ */
+void rf_fast_settle_en(void);
 
 /**
- *  @brief      This function serve to disable the rx timing sequence adjusted.
- *  @param[in]  none
- *  @return     none
-*/
-void rf_rx_fast_settle_dis(void);
+ * @brief      This function serve to disable the fast settle sequence.
+ * @param[in]  none
+ * @return     none
+ */
+void rf_fast_settle_dis(void);
 
 /**
  *  @brief      This function is mainly used to debug fcal.
@@ -1472,54 +1433,10 @@ void rf_get_rccal_cal_val(rf_rccal_cal_t *rccal_cal);
 
 /**
  *  @brief      This function is mainly used to set rccal Calibration-related values.
- *  @param[in]  rccal_cal    - rccal Calibration-related values.
+ *  @param[in]  rccal_cal   - rccal calibration value address pointer.
  *  @return     none
  */
-void rf_set_rccal_cal_val(rf_rccal_cal_t rccal_cal);
-
-/**
- *  @brief      This function is used to set the tx fast_settle calibration value.
- *  @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to TX_SETTLE_TIME_21US and TX_SETTLE_TIME_34US, other parameters are invalid.
- *                              (When tx_settle_us is 21us or 34us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @return     none
-*/
-void rf_tx_fast_settle_update_cal_val(rf_tx_fast_settle_time_e tx_settle_time, unsigned char chn);
-
-/**
- *  @brief      This function is used to set the rx fast_settle calibration value.
- *  @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to RX_SETTLE_TIME_21US, other parameters are invalid.
- *                              (When rx_settle_us is 21us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @return     none
-*/
-void rf_rx_fast_settle_update_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsigned char chn);
-
-/**
- *  @brief      This function is used to get the tx fast_settle calibration value.
- *  @param[in]  tx_settle_us    After adjusting the timing sequence, the time required for tx to settle.
- *  @param[in]  chn             Calibrates the frequency (2400 + chn). Range: 0 to 80. Applies to TX_SETTLE_TIME_21US and TX_SETTLE_TIME_34US, other parameters are invalid.
- *                              (When tx_settle_us is 21us or 34us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
- *  @return     none
-*/
-void rf_tx_fast_settle_get_cal_val(rf_tx_fast_settle_time_e tx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
-
-/**
- *  @brief      This function is used to get the rx fast_settle calibration value.
- *  @param[in]  rx_settle_us    After adjusting the timing sequence, the time required for rx to settle.
- *                              (When rx_settle_us is 21us, the modules to be calibrated are frequency-dependent, so all used frequency points need to be calibrated.)
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
- *  @return     none
-*/
-void rf_rx_fast_settle_get_cal_val(rf_rx_fast_settle_time_e rx_settle_time, unsigned char chn, rf_fast_settle_t *fs_cv);
-
-/**
- *  @brief      This function is used to set the fast_settle calibration value.
- *  @param[in]  fs_cv           Fast settle calibration value address pointer.
- *  @return     none
-*/
-void rf_fast_settle_set_val(rf_fast_settle_t *fs_cv);
+void rf_set_rccal_cal_val(rf_rccal_cal_t *rccal_cal);
 
 /**
  *  @brief      This function is used to set the fast_settle calibration value which relate to chn.

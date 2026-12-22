@@ -171,16 +171,16 @@ enum{
 };
 
 #define reg_wakeup_en			REG_ADDR8(0x6e)
-enum{
+typedef enum{
 	FLD_WAKEUP_SRC_GPIO            = BIT(0),
-    FLD_WAKEUP_SRC_QDEC            = BIT(1),
+    FLD_WAKEUP_SRC_QDEC            = BIT(1),//The A0 chip version is not supported, A1 and later chip versions are supported.
     FLD_WAKEUP_SRC_I2C_WAKEUP      = BIT(2),
     FLD_WAKEUP_SRC_SPI             = BIT(3),
 	FLD_WAKEUP_SRC_I2C_WAKEUPS     = BIT(4),
 	FLD_WAKEUP_SRC_GPIO_RESUME     = BIT(5),
 	FLD_WAKEUP_SRC_USB_RESUME      = BIT(6),
 	FLD_WAKEUP_SRC_POWER_RESUME    = BIT(7),
-};
+}soc_core_wakeup_mask_e;
 
 #define reg_pwdn_en			    REG_ADDR8(0x6f)
 enum
@@ -639,6 +639,13 @@ enum
 #define reg_usb_calcyc_h REG_ADDR8(0x151)
 #define reg_usb_usbct    REG_ADDR8(0x152)
 
+#define reg_rf_preamble_trail        REG_ADDR8(0x402)
+enum
+{
+    FLD_RF_PREAMBLE_LEN = BIT_RNG(0, 4),
+    FLD_RF_TRAILER_LEN  = BIT_RNG(5, 7),
+};
+
 #define reg_rf_acc_len			REG_ADDR8(0x405)
 enum{
 	FLD_RF_ACC_LEN	    = 		BIT_RNG(0,2),
@@ -648,6 +655,11 @@ enum{
 	FLD_RF_LR_ACC_TRIG	=   	BIT(7),
 };
 
+#define reg_rf_pkt_dec_err        REG_ADDR8(0x44f)
+enum
+{
+    FLD_RF_PKT_DEC_ERR = BIT_RNG(0, 3),
+};
 
 #define reg_rf_timestamp		REG_ADDR32(0x450)
 
@@ -1451,6 +1463,7 @@ enum
 	FLD_RF_LOCD_TRIG = BIT(0),
 };
 
+#define reg_rf_fcal_rdbk   REG_ADDR16(REG_AURA_BASE + 0xc0)
 #define reg_rf_fcal_rdbk_0 REG_ADDR8(REG_AURA_BASE + 0xc0)
 
 #define reg_rf_fcal_rdbk_1 REG_ADDR8(REG_AURA_BASE + 0xc1)

@@ -61,6 +61,10 @@ unsigned char  rx_packet[64]  __attribute__ ((aligned (4)));
 unsigned char  ble_tx_packet[48] __attribute__ ((aligned (4))) = {0x23,0x00,0x00,0x00,0x00,0x21,0x00,0x00,0x00,0x00,0x33,0x44,0x55,0x66,0x77,0x88,0x99,0xaa,0xbb,0xcc,0xdd,0xee,0xff};
 unsigned char  result = 0;
 
+volatile signed int total_count;
+volatile signed char qdec_count = 0;
+volatile unsigned int pol = 0x100;
+
 _attribute_data_retention_ unsigned int retention_data_test = 0;
 
 void user_init(void)
@@ -314,6 +318,28 @@ void user_init(void)
 	gpio_setup_up_down_resistor(WAKEUP_PAD, PM_PIN_PULLDOWN_100K);
 
 	cpu_sleep_wakeup(SHUTDOWN_MODE , PM_WAKEUP_SHUTDOWN, 0);
+#elif(PM_MODE == SUSPEND_QDEC_WAKEUP)
+/**
+ * Note:
+ * The A0 chip version is not supported, A1 and later chip versions are supported.
+ */
+	gpio_set_func(QDEC_CHA ,AS_GPIO);
+	gpio_set_output_en(QDEC_CHA, 0);
+	gpio_set_input_en(QDEC_CHA ,1);
+	gpio_set_func(QDEC_CHB ,AS_GPIO);
+	gpio_set_output_en(QDEC_CHB, 0);
+	gpio_set_input_en(QDEC_CHB ,1);
+	gpio_setup_up_down_resistor(QDEC_CHA,PM_PIN_PULLUP_10K);
+	gpio_setup_up_down_resistor(QDEC_CHB, PM_PIN_PULLUP_10K);
+
+    qdec_clk_en();
+    qdec_set_mode(DOUBLE_ACCURACY_MODE);
+    qdec_set_pin(QDEC_WAKEUP_PAD_CHA, QDEC_WAKEUP_PAD_CHB);
+    qdec_set_debouncing(1);
+
+    pm_set_core_wakeup_mask(FLD_WAKEUP_SRC_QDEC);
+	cpu_sleep_wakeup(SUSPEND_MODE , PM_WAKEUP_CORE,0);
+
 
 #endif
 
@@ -433,6 +459,17 @@ void main_loop (void)
 	{
 		gpio_toggle(LED3);
 	}
+#elif(PM_MODE == SUSPEND_QDEC_WAKEUP)	
+	cpu_sleep_wakeup(SUSPEND_MODE , PM_WAKEUP_CORE,0);
+	qdec_count = qdec_get_count_value();
+	if((qdec_count >> 7) == 0x01)
+	   total_count -= (pol-qdec_count);
+	else
+	   total_count += qdec_count;
+	printf(" total_count: %d \t", total_count);
+	printf(" qdec_count: %d \r\n", qdec_count);
+	gpio_toggle(LED2);
+	sleep_ms(500);
 #endif
 
 #if !CURRENT_TEST

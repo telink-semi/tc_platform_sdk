@@ -119,22 +119,23 @@ extern "C"
  * @note         Example of value: PB1 value = (unsigned char)(('B'-'A')<<3 )|('1'-'0')
  */
 #define get_pin(value) (((unsigned short)((value) >> 3) << 8) | BIT((value) & 0x07))
-#define gpio_function_en(pin)			gpio_set_func((pin), AS_GPIO)
-#define gpio_output_en(pin)				gpio_set_output_en((pin), 1)
-#define gpio_output_dis(pin)			gpio_set_output_en((pin), 0)
-#define gpio_input_en(pin)				gpio_set_input_en((pin), 1)
-#define gpio_input_dis(pin)				gpio_set_input_en((pin), 0)
-#define gpio_set_low_level(pin)			gpio_write((pin), 0)
-#define gpio_set_high_level(pin)		gpio_write((pin), 1)
+#define gpio_function_en(pin)           gpio_set_func((pin), AS_GPIO)
+#define gpio_output_en(pin)             gpio_set_output_en((pin), 1)
+#define gpio_output_dis(pin)            gpio_set_output_en((pin), 0)
+#define gpio_input_en(pin)              gpio_set_input_en((pin), 1)
+#define gpio_input_dis(pin)             gpio_set_input_en((pin), 0)
+#define gpio_set_low_level(pin)         gpio_write((pin), 0)
+#define gpio_set_high_level(pin)        gpio_write((pin), 1)
 
 #if defined(MCU_CORE_TL721X)
     #define rf_stimer_get_tick()     rf_bb_timer_get_tick()
     #define RF_SYSTEM_TIMER_TICK_1US BB_TIMER_TICK_1US
     #define RF_SYSTEM_TIMER_TICK_1MS BB_TIMER_TICK_1MS
 #else
+    #define stimer_get_tick()        clock_time()
     #define rf_stimer_get_tick()     stimer_get_tick()
-    #define RF_SYSTEM_TIMER_TICK_1US SYSTEM_TIMER_TICK_1US
-    #define RF_SYSTEM_TIMER_TICK_1MS SYSTEM_TIMER_TICK_1MS
+    #define RF_SYSTEM_TIMER_TICK_1US CLOCK_SYS_TIMER_CLK_1US
+    #define RF_SYSTEM_TIMER_TICK_1MS CLOCK_SYS_TIMER_CLK_1MS
 #endif
 
 /* Disable C linkage for C++ Compilers: */

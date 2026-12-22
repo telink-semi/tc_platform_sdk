@@ -67,6 +67,7 @@ extern "C" {
 #define SUSPEND_MDEC					16
 #define SUSPEND_CORE					17
 #define SUSPEND_COMPARATOR				18
+#define SUSPEND_QDEC				    19// The A0 chip version is not supported, A1 and later chip versions are supported.
 
 /* DEEPSLEEP MODE */
 #define DEEP_PAD	 					21
@@ -169,10 +170,25 @@ extern "C" {
 #define DEEP_32K_RC_WAKEUP      		DEEP_32K_RC
 #define DEEP_RET_PAD_WAKEUP		 		DEEP_RET_PAD
 #define DEEP_RET_32K_RC_WAKEUP      	DEEP_RET_32K_RC
+#if(MCU_CORE_TC123X)
+#define SUSPEND_QDEC_WAKEUP      	    SUSPEND_QDEC// The A0 chip version is not supported, A1 and later chip versions are supported.
+#endif
 #endif
 
 
 #define PM_MODE			     			SUSPEND_32K_RC_WAKEUP
+
+#if(MCU_CORE_TC123X) && (PM_MODE == SUSPEND_QDEC_WAKEUP)
+/**
+ * Ateention:
+ * QDEC_CHA and QDEC_WAKEUP_PAD_CHA must be configured to the same pin.
+ * QDEC_CHB and QDEC_WAKEUP_PAD_CHB must be configured to the same pin.
+ */ 
+#define QDEC_CHA 	                    GPIO_PA6
+#define QDEC_CHB 	                    GPIO_PA7
+#define QDEC_WAKEUP_PAD_CHA             PA6A
+#define QDEC_WAKEUP_PAD_CHB             PA7B
+#endif
 
 /* Disable C linkage for C++ Compilers: */
 #if defined(__cplusplus)

@@ -52,8 +52,15 @@ volatile unsigned int ana_32k_tick;
 #define	tick_32k_tick_per_ms		32
 #define PM_EMPTYRUN_TIME_MS			2
 
-#define PM_SOFT_REBOOT_STATUS_EN			0 //if user need to use MCU_SW_REBOOT_BACK and reboot with reason, this macro need to be enabled.
-											  //Caution: if PM_SOFT_REBOOT_STATUS_EN enabled, DEEP_ANA_REG0 will be fully occupied and user cannot use it for other purpose.
+/* Software reboot status (MCU_SW_REBOOT_BACK) is configured at runtime by pm_set_soft_reboot_status_en().
+ * NOTE: pm_set_soft_reboot_status_en(PM_SOFT_REBOOT_STATUS_ENABLE) MUST be called before PLATFORM_INIT
+ *       (and before cpu_wakeup_init()), otherwise the software reboot status cannot be recognized correctly.
+ * Caution: if enabled, DEEP_ANA_REG0 is fully occupied and user cannot use it for other purpose.
+ */
+typedef enum{
+	PM_SOFT_REBOOT_STATUS_DISABLE		= 0, //software reboot status mechanism disabled (legacy behavior)
+	PM_SOFT_REBOOT_STATUS_ENABLE		= 1, //software reboot status mechanism enabled (MCU_SW_REBOOT_BACK is reported)
+}pm_soft_reboot_status_e;
 
 #define PM_LONG_SLEEP_WAKEUP_EN			    0 //if user need to make MCU sleep for a long time that is more than 268s, this macro need to be enabled and use "pm_long_sleep_wakeup" function
 #define SYS_CLK_48MRC_EN				    0 //if user take 48M RC as system clock, this macro need to be enabled
@@ -66,8 +73,8 @@ volatile unsigned int ana_32k_tick;
  */
 
 #define DEEP_ANA_REG0                       0x3a //initial value =0x00 [Bit1] The crystal oscillator failed to start normally.The customer cannot change!
-                                // if PM_SOFT_REBOOT_STATUS_EN == 1,   [Bit0] was used for reboot flag. The customer cannot change!
-                                // if PM_SOFT_REBOOT_STATUS_EN == 1,   [Bit2~7] was used for sw reboot reason. The customer cannot change!
+                                // if pm_set_soft_reboot_status_en(1) enabled,   [Bit0] was used for reboot flag. The customer cannot change!
+                                // if pm_set_soft_reboot_status_en(1) enabled,   [Bit2~7] was used for sw reboot reason. The customer cannot change!
 #define DEEP_ANA_REG1                       0x3b //initial value =0x00
 #define DEEP_ANA_REG2                       0x3c //initial value =0x00
 
@@ -171,23 +178,25 @@ typedef enum
 {
     MCU_POWER_ON                 = BIT(0), /**< power on, vbus detect or reset pin */
 
-#if (PM_SOFT_REBOOT_STATUS_EN == 1)
-    MCU_SW_REBOOT_BACK           = BIT(2), /**< Clear the watchdog status flag in time, otherwise, the system reboot may be wrongly judged as the watchdog.*/
-#endif
+    MCU_SW_REBOOT_BACK           = BIT(2), /**< Software reboot back. Only reported when the runtime switch
+                                               g_pm_soft_reboot_status_en is enabled. Clear the watchdog status flag
+                                               in time, otherwise, the system reboot may be wrongly judged as the
+                                               watchdog.*/
 
     MCU_DEEPRET_BACK             = BIT(3),
     MCU_DEEP_BACK                = BIT(4),
 	MCU_HW_REBOOT_TIMER_WATCHDOG = BIT(5),
 } pm_mcu_status;
 
-#if (PM_SOFT_REBOOT_STATUS_EN == 1)
 /**
  * @brief   pm power on clear buffer(DEEP_ANA_REG0, analog register 0x3a) bit definition.
  * @note    [Bit1]: for compatible purpose, definition was same with previous version and could not be cleared:
  *                  XTAL_UNSTABLE - the crystal oscillator failed to start normally.
  *          [Bit0]: reboot flag, was set to 1 in pm_update_status_info and cleared after power on reboot.
+ *                  Only meaningful when the runtime switch g_pm_soft_reboot_status_en is enabled.
  *          [Bit2~7]: software reboot reason, will be recorded by pm_sys_reboot_with_reason,
  *                    and can be obtained by pm_get_sw_reboot_event after reboot back.
+ *                    Only meaningful when the runtime switch g_pm_soft_reboot_status_en is enabled.
  */
 typedef enum{
     POWERON_FLAG                    = BIT(0),
@@ -204,7 +213,6 @@ typedef enum{
     PM_CLR_PLIC_REQUEST_FAIL        = (0x02 << 2),
     WAIT_TIMEOUT                    = (0x03 << 2),
 }pm_sw_reboot_reason_e;
-#endif
 
 /**
  * @brief   deepsleep wakeup by external xtal
@@ -359,7 +367,6 @@ void cpu_set_gpio_wakeup (GPIO_PinTypeDef pin, GPIO_LevelTypeDef pol, int en);
 
 void start_reboot(void);
 
-#if (PM_SOFT_REBOOT_STATUS_EN == 1)
 /**
  * @brief       When an error occurs, such as the crystal does not vibrate properly, the corresponding recording and reset operations are performed.
  * @param[in]   reboot_reason  - The bit to be configured in the power on buffer.
@@ -373,7 +380,20 @@ _attribute_ram_code_sec_noinline_ void pm_sys_reboot_with_reason(unsigned char r
  * @note        -# the interface pm_update_status_info() must be called before this interface can be invoked;
  */
 unsigned char pm_get_sw_reboot_event(void);
-#endif
+
+/**
+ * @brief       Enable or disable the software reboot status mechanism at runtime.
+ * @param[in]   en  - PM_SOFT_REBOOT_STATUS_ENABLE: enable; PM_SOFT_REBOOT_STATUS_DISABLE: disable (legacy behavior).
+ * @return      none.
+ * @note        When enabled, DEEP_ANA_REG0 is fully occupied (bit0 and bit2~7) and cannot be used by the user.
+ *              MUST be called before PLATFORM_INIT (and before cpu_wakeup_init()) to recognize the reboot correctly.
+ */
+void pm_set_soft_reboot_status_en(pm_soft_reboot_status_e en);
+
+/**
+ * @brief   Runtime switch of the software reboot status mechanism. Default value is 0 (disabled).
+ */
+extern unsigned char g_pm_soft_reboot_status_en;
 
 /**
  * @brief   This function serves to get the 32k tick.
@@ -563,7 +583,7 @@ _attribute_ram_code_sec_noinline_ void pm_wait_xtal_ready(void);
  *              After calling this interface, other states are set to fixed values.
  *              Therefore, this interface cannot be called twice,
  *              and if it is called twice, the state will be fixed to one state, not the correct state.
- *              MCU_SW_REBOOT_BACK only be supported when PM_SOFT_REBOOT_STATUS_EN is enabled.
+ *              MCU_SW_REBOOT_BACK is only reported when the runtime switch g_pm_soft_reboot_status_en is enabled.
  */
 _attribute_ram_code_sec_noinline_ void pm_update_status_info(unsigned char clr_en);
 

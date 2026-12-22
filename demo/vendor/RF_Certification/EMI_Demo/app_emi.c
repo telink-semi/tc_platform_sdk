@@ -37,6 +37,8 @@
     #define SRAM_BASE_ADDR 0x840000
 #elif defined(MCU_CORE_TC122X)
     #define SRAM_BASE_ADDR 0x840000
+#elif defined(MCU_CORE_TC123X)
+    #define SRAM_BASE_ADDR 0x840000
 #else
     #define SRAM_BASE_ADDR 0x00000000
 #endif
@@ -110,6 +112,8 @@ void read_emi_calibration(void)
         } else {
 #if defined(MCU_CORE_TC1211) || defined(MCU_CORE_TC122X)
         	user_read_efuse_value_calib();
+#elif defined(MCU_CORE_TC123X)
+        	user_calibration_func();
 #else
         	user_read_flash_value_calib();
 #endif
@@ -157,7 +161,7 @@ void emicarrieronly(void);
 void emirx(void);
 void emi_tx_burst(void);
 void emi_tx_continue(void);
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TC321X)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
 void rf_emi_tx_current_test(void);
 void rf_emi_rx_current_test(void);
 #endif
@@ -171,7 +175,7 @@ test_list_t ate_list[] = {
     {0x02, emi_tx_continue       },
     {0x03, emirx                 },
     {0x04, emi_tx_burst          },
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TC321X)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
     {0x10, rf_emi_tx_current_test},
     {0x11, rf_emi_rx_current_test}
 #endif
@@ -330,7 +334,7 @@ void emi_tx_continue(void)
 	reset_baseband();
 }
 
-#if defined(MCU_CORE_B92)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
+#if defined(MCU_CORE_TC321X)||defined(MCU_CORE_TL721X)||defined(MCU_CORE_TL321X)||defined(MCU_CORE_TL322X)
 /**
  * @brief      This function serves to test RF tx current
  * @param[in]  none
@@ -338,37 +342,21 @@ void emi_tx_continue(void)
  */
 void rf_emi_tx_current_test(void)
 {
-    extern unsigned char g_single_tong_freqoffset;
     unsigned char        power = 0;
+
     rf_mode_init();
-#if defined(MCU_CORE_TL322X)
-    if((emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN)||(emi_cmd_now.g_rf_mode==RF_MODE_BLE_6M_NO_PN)) {
-        PLL_192M_D25F_48M_HCLK_N22_24M_PCLK_12M_MSPI_48M;
-        rf_modem_rate_mode(RF_48M_MODEM_RATE);
-    }else{
-        rf_modem_rate_mode(RF_24M_MODEM_RATE);
-    }
-    rf_modem_hp_path(1);
-#endif
+    pa_operation(PA_SETTING_STATE_TX);
     if (emi_cmd_now.g_power_slice_en) {
-        power = emi_cmd_now.g_power_level;
+    	/* Notice: Set bit 6 of the power table enumeration value to 1 to indicate that power is being configured using the "slice" method;
+    	 *         this approach addresses the inconsistency between the power tables of Raptor and Tercel.
+    	 *         Since this value is accessed using a data-AND operation within the function, it does not affect other chips.
+    	 * */
+        power = emi_cmd_now.g_power_level | BIT(6);
     } else {
         power = rf_power_Level_list[emi_cmd_now.g_power_level];
-
     }
-    g_single_tong_freqoffset = 1;
-    rf_set_chn(emi_cmd_now.g_chn);
-    g_single_tong_freqoffset = 0;
-    rf_set_power_level_singletone(power);
-#if defined(MCU_CORE_TL721X)
-        if(emi_cmd_now.g_power_level>RF_POWER_INDEX_N49p00dBm){
-            pm_set_vdd0p94(CAL_0P94V_TO_1P05V);
-        }
-#elif defined(MCU_CORE_TL322X)
-        if(emi_cmd_now.g_power_level>RF_POWER_INDEX_N40p00dBm){
-            rf_set_vant_power_trim_level(RF_VANT_HIGH_POWER);
-        }
-#endif
+
+    rf_emi_single_tone(power,emi_cmd_now.g_chn);
     rf_set_txmode();
     gpio_shutdown(GPIO_ALL);
     rf_current_test_cfg();
@@ -382,22 +370,13 @@ void rf_emi_tx_current_test(void)
  */
 void rf_emi_rx_current_test(void)
 {
-#if defined(MCU_CORE_TL322X)
-    if((emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN)||(emi_cmd_now.g_rf_mode==RF_MODE_BLE_6M_NO_PN)) {
-        PLL_192M_D25F_48M_HCLK_N22_24M_PCLK_12M_MSPI_48M;
-        rf_modem_hp_path(1);
-        if(emi_cmd_now.g_rf_mode==RF_MODE_BLE_4M_NO_PN){
-            rf_emi_rx_setup(RF_MODE_BLE_4M_NO_PN, emi_cmd_now.g_chn);
-        }else{
-            rf_emi_rx_setup(RF_MODE_BLE_6M_NO_PN, emi_cmd_now.g_chn);
-        }
-    }else{
-        rf_emi_rx_setup(RF_MODE_BLE_1M_NO_PN, emi_cmd_now.g_chn);
-    }
-    rf_modem_hp_path(1);
-#else
-    rf_emi_rx_setup(RF_MODE_BLE_1M_NO_PN, emi_cmd_now.g_chn);
+	pa_operation(PA_SETTING_STATE_RX);
+
+#if defined(MCU_CORE_TC321X)
+    rf_set_rx_fix_gain(5); //RX FIX GAIN
 #endif
+	rf_emi_rx(RF_MODE_BLE_1M_NO_PN, emi_cmd_now.g_chn);
+
     gpio_shutdown(GPIO_ALL);
     rf_current_test_cfg();
     while (1);
@@ -546,7 +525,7 @@ void emi_pa_init(void)
  */
 void user_init(void)
 {
-#if (!defined(MCU_CORE_TC122X))
+#if (!defined(MCU_CORE_TC122X) && !defined(MCU_CORE_TC123X))
 	blc_pm_select_internal_32k_crystal();
 #endif
 
@@ -558,7 +537,7 @@ void user_init(void)
 	cpu_wakeup_init();
 #elif defined(MCU_CORE_B87) || defined(MCU_CORE_TC321X)
 	cpu_wakeup_init(LDO_MODE, INTERNAL_CAP_XTAL24M);
-#elif defined(MCU_CORE_B89) || defined(MCU_CORE_B80) || defined(MCU_CORE_B80B) || defined(MCU_CORE_TC1211) || defined(MCU_CORE_TC122X)
+#elif defined(MCU_CORE_B89) || defined(MCU_CORE_B80) || defined(MCU_CORE_B80B) || defined(MCU_CORE_TC1211) || defined(MCU_CORE_TC122X) || defined(MCU_CORE_TC123X)
 	cpu_wakeup_init(INTERNAL_CAP_XTAL24M);
 #endif
 
@@ -609,21 +588,12 @@ void user_init(void)
 	cpu_wakeup_init(g_emi_setting.cap);
 #elif defined(MCU_CORE_TC122X)
 	cpu_wakeup_init(g_emi_setting.cap);
+#elif defined(MCU_CORE_TC123X)
+	cpu_wakeup_init(g_emi_setting.cap);
 #endif
 
-#if(MCU_CORE_B80 || MCU_CORE_B80B ||MCU_CORE_B89 || MCU_CORE_TC321X || MCU_CORE_TC1211||MCU_CORE_TC122X)
+#if(MCU_CORE_B80 || MCU_CORE_B80B || MCU_CORE_B89 || MCU_CORE_TC321X || MCU_CORE_TC1211||MCU_CORE_TC122X||MCU_CORE_TC123X)
 	wd_32k_stop();
-#endif
-#if (MCU_CORE_B85) || (MCU_CORE_B87)
-	//Note: This function must be called, otherwise an abnormal situation may occur.
-	//Called immediately after cpu_wakeup_init, set in other positions, some calibration values may not take effect.
-	user_read_flash_value_calib();
-#elif (MCU_CORE_B89)
-	//Note: This function must be called, otherwise an abnormal situation may occur.
-	//Called immediately after cpu_wakeup_init, set in other positions, some calibration values may not take effect.
-	user_read_otp_value_calib();
-#elif (MCU_CORE_TC1211||MCU_CORE_TC122X)
-	user_read_efuse_value_calib();
 #endif
 
 #if MCU_CORE_TC1211
@@ -664,7 +634,7 @@ void user_init(void)
 	emi_pa_init();
 
     if (g_emi_setting.swire_through_usb_en) {
-#if !defined(MCU_CORE_B89) && !defined(MCU_CORE_TC321X) && !defined(MCU_CORE_TC122X)
+#if !defined(MCU_CORE_B89) && !defined(MCU_CORE_TC321X) && !defined(MCU_CORE_TC122X) && !defined(MCU_CORE_TC123X)
         usb_set_pin(1); //add for chips only support swire function of through-usb
 #endif
 #if defined(MCU_CORE_B85) || defined(MCU_CORE_B87)

@@ -25,7 +25,7 @@
 #define __FLASH_TYPE_H__
 
 #include "flash.h"
-#include "flash_mid1340c4.h"	// GT25Q40D
+#include "flash_mid1340c4.h"	// GT25Q40DU
 #include "flash_mid136085.h"	// P25D40SU/P25Q40TU
 #include "flash_mid1371cd.h"	// TH25D40UC(untest)
 #include "flash_mid146085.h"	// P25Q80SU

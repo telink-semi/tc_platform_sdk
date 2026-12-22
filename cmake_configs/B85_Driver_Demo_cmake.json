@@ -392,6 +392,7 @@
         "-I${CMAKE_CURRENT_SOURCE_DIR}/demo/vendor/common/B85/flash_internal_private_func",
         "-I${CMAKE_CURRENT_SOURCE_DIR}/common",
         "-DMCU_CORE_B85=1",
+        "-DDUT_TEST",
         "-std=gnu99",
         "-fshort-wchar",
         "-fms-extensions",

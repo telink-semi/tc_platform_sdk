@@ -23,12 +23,21 @@
  *******************************************************************************************************/
 #include "app_config.h"
 
+/**
+ * Ateention:
+ *  QDEC_CHA and QDEC_PAD_CHA must be configured to the same pin.
+ *  QDEC_CHB and QDEC_PAD_CHB must be configured to the same pin.
+ */ 
 #if defined(MCU_CORE_TC122X)||defined(MCU_CORE_TC123X)
 #define QDEC_CHA 	GPIO_PA6
 #define QDEC_CHB 	GPIO_PA7
+#define QDEC_PAD_CHA 	PA6A
+#define QDEC_PAD_CHB 	PA7B
 #else
 #define QDEC_CHA 	GPIO_PB6
 #define QDEC_CHB 	GPIO_PB7
+#define QDEC_PAD_CHA 	PB6A
+#define QDEC_PAD_CHB 	PB7B
 #endif
 
 volatile signed int total_count;
@@ -45,14 +54,13 @@ void user_init(void)
 	gpio_set_output_en(QDEC_CHB,0);
 	gpio_set_input_en(QDEC_CHB,1);
 
+	gpio_setup_up_down_resistor(QDEC_CHA, PM_PIN_PULLUP_10K);
+	gpio_setup_up_down_resistor(QDEC_CHB, PM_PIN_PULLUP_10K);
 
 	qdec_clk_en();
 	qdec_set_mode(DOUBLE_ACCURACY_MODE);
-#if defined(MCU_CORE_TC122X)||defined(MCU_CORE_TC123X)
-	qdec_set_pin(PA6A,PA7B);
-#else
-	qdec_set_pin(PB6A,PB7B);
-#endif
+
+	qdec_set_pin(QDEC_PAD_CHA,QDEC_PAD_CHB);
 
 	qdec_set_debouncing(1);   //set debouncing
 }
