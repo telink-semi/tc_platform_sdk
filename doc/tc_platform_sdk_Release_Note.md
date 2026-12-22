@@ -106,7 +106,7 @@
     * 修复效果：fast settle 接口统一并简化，合并连续寄存器配置操作以降低配置耗时；调用方需适配新的接口。
     * 更新建议：使用 TC123x fast settle 接口的客户必须更新到本版本，并适配调用代码。
 
-### 新增功能
+### Features
 * **flash**
   * (TC123x) 新增多款 TC123x 平台 Flash 驱动适配。(merge_requests/@1100)
 * **pm**
@@ -115,7 +115,7 @@
   * (TC123x) 添加 EMI_Demo 支持。(merge_requests/@1111)
   * (B80/B80B/B85/B87/TC122x/TC123x/TC321x) 添加 BQB_Demo 支持。(merge_requests/@1111)
 
-### 已知问题
+### Known Issues
 * N/A
 ---
 
